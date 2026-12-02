@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jose Quintero — Technical Support &amp; AI Systems Showcase</title>
+<style>
+  :root {
+    --bg: #050811;
+    --bg-panel: rgba(10, 16, 30, 0.78);
+    --bg-card: rgba(16, 25, 46, 0.72);
+    --border: rgba(94, 214, 255, 0.22);
+    --border-strong: rgba(94, 214, 255, 0.5);
+    --text: #eef5ff;
+    --muted: #93a7c6;
+    --cyan: #38d9ff;
+    --blue: #3b82f6;
+    --amber: #ffb84d;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 42% 45%, #0c1730 0%, #050811 62%, #020409 100%);
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    display: block;
+  }
+  #scene:active { cursor: grabbing; }
+
+  /* Top header bar */
+  .topbar {
+    position: fixed;
+    top: 18px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .brand {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 14px var(--cyan), 0 0 28px rgba(56, 217, 255, 0.5);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .brand p {
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-top: 2px;
+  }
+
+  .controls {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill-btn {
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn:hover {
+    border-color: var(--border-strong);
+    background: rgba(20, 34, 62, 0.9);
+    transform: translateY(-1px);
+  }
+  .pill-btn.active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 16px rgba(56, 217, 255, 0.22);
+  }
+
+  /* Right inspection panel */
+  .inspector {
+    position: fixed;
+    top: 84px;
+    right: 22px;
+    bottom: 84px;
+    width: min(410px, calc(100vw - 44px));
+    background: var(--bg-panel);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    user-select: text;
+  }
+
+  .inspector::-webkit-scrollbar { width: 5px; }
+  .inspector::-webkit-scrollbar-thumb { background: rgba(147, 167, 198, 0.28); border-radius: 999px; }
+
+  .node-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+  }
+
+  .node-kicker .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .inspector h2 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .inspector .lead {
+    font-size: 13.5px;
+    line-height: 1.52;
+    color: #c7d6ec;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+
+  .stat-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #d7e3f5;
+  }
+
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent, var(--cyan));
+    box-shadow: 0 0 8px var(--accent, var(--cyan));
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #cfe6ff;
+    background: rgba(56, 217, 255, 0.09);
+    border: 1px solid rgba(56, 217, 255, 0.22);
+    padding: 4px 9px;
+    border-radius: 7px;
+  }
+
+  .demo-box {
+    background: rgba(5, 10, 22, 0.85);
+    border: 1px solid rgba(56, 217, 255, 0.25);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .demo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .demo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .b-cyan { background: rgba(56, 217, 255, 0.16); color: #6ae3ff; }
+  .b-amber { background: rgba(255, 184, 77, 0.18); color: #ffca73; }
+  .b-green { background: rgba(52, 211, 153, 0.18); color: #5eead4; }
+
+  .disclaimer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* Bottom navigation dock */
+  .dock {
+    position: fixed;
+    left: 22px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: calc(100vw - 44px);
+    z-index: 10;
+  }
+
+  .dock-btn {
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    color: #c8d8f0;
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  }
+  .dock-btn:hover {
+    border-color: var(--border-strong);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .dock-btn.active {
+    background: rgba(20, 38, 72, 0.92);
+    border-color: var(--node-color, var(--cyan));
+    color: #fff;
+    box-shadow: 0 0 22px rgba(56, 217, 255, 0.25);
+  }
+  .dock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--node-color, var(--cyan));
+    box-shadow: 0 0 8px var(--node-color, var(--cyan));
+  }
+
+  .hint {
+    position: fixed;
+    left: 26px;
+    bottom: 68px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(147, 167, 198, 0.72);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  @media (max-width: 900px) {
+    .inspector {
+      top: auto;
+      left: 12px;
+      right: 12px;
+      bottom: 68px;
+      width: auto;
+      max-height: 44vh;
+      padding: 15px 16px;
+    }
+    .topbar { top: 12px; left: 12px; right: 12px; }
+    .brand p { display: none; }
+    .dock { left: 12px; right: 12px; bottom: 12px; justify-content: center; }
+    .dock-btn { padding: 7px 11px; font-size: 11.5px; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D Technical Support and AI Systems Showcase"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <div>
+      <h1>JOSE QUINTERO</h1>
+      <p>Rugged Mobile Support (Tier 1→2) &bull; ML Engineering &bull; AI Operations</p>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="pill-btn active" id="btnOrbit" title="Toggle Auto-Orbit (Space)">&#9679; Auto-Orbit</button>
+    <button class="pill-btn" id="btnReset" title="Reset 3D View">Reset View</button>
+  </div>
+</header>
+
+<div class="hint">Drag to orbit 3D scene &bull; Scroll to zoom &bull; Click any 3D module or press 1–5</div>
+
+<aside class="inspector" id="inspector" aria-live="polite"></aside>
+
+<nav class="dock" id="dock" aria-label="Showcase modules"></nav>
+
+<script>
+(() => {
+  const MODULES = [
+    {
+      id: "core",
+      key: "1",
+      short: "Overview",
+      kicker: "3D SYSTEM CORE • READY FOR TIER II",
+      color: "#38d9ff",
+      title: "Hardware Support Meets AI Process Engineering",
+      lead: "Interactive 3D overview bridging ~2 years of rugged enterprise mobile support at RugGear, Machine Learning Engineering at the Frost Institute, and live multi-agent automation built in OpenBot.",
+      stats: [
+        { val: "~2 Years", lbl: "Rugged Enterprise Support" },
+        { val: "EN / ES", lbl: "Bilingual Customer Care" },
+        { val: "Tier 1 → 2", lbl: "Escalation & Root-Cause" },
+        { val: "AI Ops", lbl: "Custom Triage & Workflows" }
+      ],
+      section: "Why This Matters for Levata",
+      bullets: [
+        "Immediate ramp-up on enterprise mobility: Android rugged handhelds, Wi-Fi/LTE/VoLTE, NFC, barcode/PTT workflows, and peripheral accessories.",
+        "Already operates beyond basic Tier 1 script-reading: handles firmware validation, RMA lifecycles, carrier/R&D escalations, and structured documentation.",
+        "Brings proactive process improvement — building practical AI tools that cut ticket triage time and keep zero cases slipping through the cracks."
+      ],
+      tags: ["Enterprise Mobility", "Tier 2 Troubleshooting", "Wi-Fi / IP / RF", "NetSuite Ready", "Bilingual EN/ES", "AI Automation"],
+      cam: { yaw: -0.45, pitch: 0.30, zoom: 1.02 },
+      pos3d: [0, 0, 0]
+    },
+    {
+      id: "ruggear",
+      key: "2",
+      short: "RugGear Support",
+      kicker: "MODULE 01 • RUGGEAR / RGA INTERNATIONAL",
+      color: "#ffb84d",
+      title: "Product & Technical Support Specialist",
+      lead: "Hands-on technical ownership for industrial rugged mobile computing devices across North America and Latin America — from first customer contact through root-cause resolution and R&D escalation.",
+      stats: [
+        { val: "Tier 1 & 2", lbl: "Hardware + Firmware Triage" },
+        { val: "US / CA / LatAm", lbl: "Enterprise Account Support" },
+        { val: "RMA + Certs", lbl: "Lifecycle & Compliance" },
+        { val: "Cross-Team", lbl: "Customer ↔ Factory R&D" }
+      ],
+      section: "Core Responsibilities & Technical Scope",
+      bullets: [
+        "Troubleshoots rugged Android smartphones, Push-to-Talk (MCPTT/Wave PTX), NFC, UWB, audio/RSM accessories, and multi-bay charging systems.",
+        "Diagnoses connectivity & network issues (Wi-Fi, LTE/5G, VoLTE, carrier bands, APK/MDM deployment) and reproduces field bugs for engineering.",
+        "Manages RMA intake, hardware testing, replacement workflows, and clear bilingual (English & Spanish) updates for distributors and enterprise clients.",
+        "Coordinates technical escalations with overseas factory R&D and certification engineers while keeping customers informed with clear next steps."
+      ],
+      tags: ["Rugged Android", "RF / Wi-Fi / VoLTE", "NFC & Accessories", "RMA Workflows", "R&D Escalation", "Bilingual Support"],
+      cam: { yaw: 0.58, pitch: 0.28, zoom: 1.15 },
+      pos3d: [-2.45, 0.72, 1.15]
+    },
+    {
+      id: "openbot",
+      key: "3",
+      short: "OpenBot AI Ops",
+      kicker: "MODULE 02 • CUSTOM AI AUTOMATION",
+      color: "#34d399",
+      title: "Multi-Agent Support & Operations System",
+      lead: "Designed and deployed a local multi-agent AI architecture in OpenBot to automate daily case tracking, enforce SLA follow-ups, and accelerate technical drafting — with strict human-in-the-loop controls.",
+      stats: [
+        { val: "8:00 AM", lbl: "Automated Daily Case Sync" },
+        { val: "Zero Auto-Send", lbl: "Human-Approved Drafts Only" },
+        { val: "15+ Agents", lbl: "Specialized Task Routing" },
+        { val: "EN + ES", lbl: "Style-Matched Drafting" }
+      ],
+      section: "Sanitized Workflow Demo (Example Data Only)",
+      demo: [
+        { id: "CASE-1042", desc: "Handheld Wi-Fi drop • Escalated", status: "Ball: Us", cls: "b-amber" },
+        { id: "CASE-1048", desc: "Thermal dock RMA • Label verified", status: "Ready", cls: "b-green" },
+        { id: "CASE-1051", desc: "NFC scan config • Draft queued", status: "Review", cls: "b-cyan" }
+      ],
+      bullets: [
+        "Built an automated Daily Case Brief pipeline that parses support threads, flags stale tickets (7+ days), and tracks ownership (Support / Customer / R&D).",
+        "Trained a bilingual reply-drafting workflow from 70+ real support patterns to generate accurate, polite English/Spanish drafts — never sending without review.",
+        "Engineered local media, 3D, and analytics pipelines with strict privacy boundaries and zero unauthorized cloud data exposure."
+      ],
+      tags: ["Multi-Agent Orchestration", "Ticket Triage", "SLA Alerts", "Human-in-the-Loop", "Workflow Automation"],
+      cam: { yaw: -0.95, pitch: 0.24, zoom: 1.15 },
+      pos3d: [2.45, 0.98, 1.05]
+    },
+    {
+      id: "frost",
+      key: "4",
+      short: "Frost ML Intern",
+      kicker: "MODULE 03 • FROST INSTITUTE (ML ENGINEERING)",
+      color: "#a78bfa",
+      title: "Machine Learning Engineer Intern",
+      lead: "Applied machine learning and software engineering under Professor Yusen Wu at the Frost Institute — sharpening systematic debugging, quantitative analysis, and production-minded problem solving.",
+      stats: [
+        { val: "Frost Inst.", lbl: "ML Engineering Research" },
+        { val: "Prof. Y. Wu", lbl: "Faculty Mentorship" },
+        { val: "Python / ML", lbl: "Data & Model Pipelines" },
+        { val: "CS Track", lbl: "Systems & Algorithms" }
+      ],
+      section: "Engineering Strengths Brought to Support",
+      bullets: [
+        "Translates ambiguous technical symptoms into structured hypotheses, reproducible tests, and verifiable root causes.",
+        "Comfortable reading logs, network configs, API responses, and hardware telemetry — bridging the gap between L1 help desk and L2/engineering teams.",
+        "Combines computer science fundamentals with practical customer empathy so technical explanations stay clear and actionable for non-technical users."
+      ],
+      tags: ["Python", "Machine Learning", "Root-Cause Analysis", "Data Pipelines", "Systems Thinking", "Technical Writing"],
+      cam: { yaw: -2.15, pitch: 0.30, zoom: 1.14 },
+      pos3d: [2.15, -0.88, -1.65]
+    },
+    {
+      id: "levata",
+      key: "5",
+      short: "Levata Tier II Fit",
+      kicker: "MODULE 04 • LEVATA MIAMI LAKES ALIGNMENT",
+      color: "#3b82f6",
+      title: "Built to Contribute at Support Specialist II",
+      lead: "Direct hardware, networking, and process-improvement alignment with Levata's Miami Lakes support operations — ready to own complex tickets on day one and elevate team efficiency.",
+      stats: [
+        { val: "Mobile + Scan", lbl: "Direct Hardware Overlap" },
+        { val: "NetSuite CRM", lbl: "Disciplined Case Hygiene" },
+        { val: "Level 1 → 2", lbl: "Reduced Escalation Load" },
+        { val: "Process+", lbl: "Continuous Improvement" }
+      ],
+      section: "Value Delivered From Week One",
+      bullets: [
+        "Hardware fluency across mobile computing, barcode/NFC scanning, thermal & ID card printing peripherals, and Wi-Fi/IP device connectivity.",
+        "High-volume case discipline: clean ticket documentation, SLA awareness, calm phone/email communication, and accurate handoffs when engineering is needed.",
+        "Immediate upside for Operations: can help document troubleshooting playbooks, streamline repetitive triage steps, and mentor incoming Tier 1 teammates."
+      ],
+      tags: ["Barcode Scanners", "Thermal & ID Printers", "Mobile Computing", "Wi-Fi & IP Config", "NetSuite", "Process Improvement"],
+      cam: { yaw: 2.15, pitch: 0.28, zoom: 1.14 },
+      pos3d: [-2.15, -0.58, -1.65]
+    }
+  ];
+
+  // --- DOM Setup ---
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  const inspector = document.getElementById("inspector");
+  const dock = document.getElementById("dock");
+  const btnOrbit = document.getElementById("btnOrbit");
+  const btnReset = document.getElementById("btnReset");
+
+  let activeId = "core";
+  let autoOrbit = true;
+  let hoveredId = null;
+
+  // Camera state
+  const cam = {
+    yaw: -0.45,
+    pitch: 0.30,
+    zoom: 1.02,
+    targetYaw: -0.45,
+    targetPitch: 0.30,
+    targetZoom: 1.02
+  };
+
+  function renderDock() {
+    dock.innerHTML = MODULES.map(m => `
+      <button class="dock-btn ${m.id === activeId ? "active" : ""}" data-id="${m.id}" style="--node-color:${m.color}">
+        <span class="dock-dot"></span>${m.short}
+      </button>
+    `).join("");
+    dock.querySelectorAll(".dock-btn").forEach(btn => {
+      btn.addEventListener("click", () => selectModule(btn.dataset.id));
+    });
+  }
+
+  function renderInspector(m) {
+    const demoHtml = m.demo ? `
+      <div class="demo-box">
+        <div class="demo-header">
+          <span>OpenBot Case Triage Preview</span>
+          <span>Example Data</span>
+        </div>
+        ${m.demo.map(r => `
+          <div class="demo-row">
+            <span><strong>${r.id}</strong> &mdash; ${r.desc}</span>
+            <span class="badge ${r.cls}">${r.status}</span>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+
+    inspector.innerHTML = `
+      <div class="node-kicker" style="color:${m.color}">
+        <span class="swatch"></span>${m.kicker}
+      </div>
+      <h2>${m.title}</h2>
+      <p class="lead">${m.lead}</p>
+      <div class="stat-grid">
+        ${m.stats.map(s => `
+          <div class="stat-box">
+            <div class="stat-val">${s.val}</div>
+            <div class="stat-lbl">${s.lbl}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="section-title">${m.section}</div>
+      ${demoHtml}
+      <ul class="bullets" style="--accent:${m.color}">
+        ${m.bullets.map(b => `<li>${b}</li>`).join("")}
+      </ul>
+      <div class="tags">
+        ${m.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+      </div>
+      <div class="disclaimer">
+        NDA-safe showcase: all workflow previews use anonymized example data. Zero confidential client or internal company records are included.
+      </div>
+    `;
+  }
+
+  function selectModule(id) {
+    const m = MODULES.find(x => x.id === id) || MODULES[0];
+    activeId = m.id;
+    cam.targetYaw = m.cam.yaw;
+    cam.targetPitch = m.cam.pitch;
+    cam.targetZoom = m.cam.zoom;
+    renderDock();
+    renderInspector(m);
+  }
+
+  btnOrbit.addEventListener("click", () => {
+    autoOrbit = !autoOrbit;
+    btnOrbit.classList.toggle("active", autoOrbit);
+    btnOrbit.innerHTML = autoOrbit ? "&#9679; Auto-Orbit" : "&#9675; Orbit Paused";
+  });
+
+  btnReset.addEventListener("click", () => {
+    autoOrbit = true;
+    btnOrbit.classList.add("active");
+    btnOrbit.innerHTML = "&#9679; Auto-Orbit";
+    selectModule("core");
+  });
+
+  window.addEventListener("keydown", e => {
+    if (e.code === "Space") { e.preventDefault(); btnOrbit.click(); }
+    const found = MODULES.find(m => m.key === e.key);
+    if (found) selectModule(found.id);
+  });
+
+  // --- 3D Math Helpers ---
+  function rotatePoint(p, yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    // Rotate Y (yaw)
+    const x1 = p[0] * cy - p[2] * sy;
+    const z1 = p[0] * sy + p[2] * cy;
+    // Rotate X (pitch)
+    const y2 = p[1] * cp - z1 * sp;
+    const z2 = p[1] * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  function project(p, w, h, centerX, centerY, fov) {
+    const dist = 7.4 / cam.zoom;
+    const z = p[2] + dist;
+    if (z <= 0.2) return null;
+    const s = fov / z;
+    return {
+      x: centerX + p[0] * s,
+      y: centerY - p[1] * s,
+      s,
+      z
+    };
+  }
+
+  function sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function cross(a, b) {
+    return [
+      a[1]*b[2] - a[2]*b[1],
+      a[2]*b[0] - a[0]*b[2],
+      a[0]*b[1] - a[1]*b[0]
+    ];
+  }
+  function norm(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0]/l, v[1]/l, v[2]/l];
+  }
+  function dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+
+  function hexToRgb(hex) {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  // Build 3D box mesh (vertices + quads)
+  function makeBox(cx, cy, cz, sx, sy, sz, color, emissive = 0) {
+    const hx = sx/2, hy = sy/2, hz = sz/2;
+    const v = [
+      [cx-hx, cy-hy, cz-hz], [cx+hx, cy-hy, cz-hz],
+      [cx+hx, cy+hy, cz-hz], [cx-hx, cy+hy, cz-hz],
+      [cx-hx, cy-hy, cz+hz], [cx+hx, cy-hy, cz+hz],
+      [cx+hx, cy+hy, cz+hz], [cx-hx, cy+hy, cz+hz]
+    ];
+    const faces = [
+      [4, 5, 6, 7], // front (+z)
+      [1, 0, 3, 2], // back (-z)
+      [0, 4, 7, 3], // left (-x)
+      [5, 1, 2, 6], // right (+x)
+      [7, 6, 2, 3], // top (+y)
+      [0, 1, 5, 4]  // bottom (-y)
+    ];
+    return faces.map(f => ({
+      pts: f.map(i => v[i]),
+      color,
+      emissive
+    }));
+  }
+
+  // Build octahedron for satellite nodes
+  function makeOcta(cx, cy, cz, r, color) {
+    const v = [
+      [cx, cy + r, cz],
+      [cx, cy - r, cz],
+      [cx + r, cy, cz],
+      [cx - r, cy, cz],
+      [cx, cy, cz + r],
+      [cx, cy, cz - r]
+    ];
+    const tris = [
+      [0, 4, 2], [0, 2, 5], [0, 5, 3], [0, 3, 4],
+      [1, 2, 4], [1, 5, 2], [1, 3, 5], [1, 4, 3]
+    ];
+    return tris.map(t => ({
+      pts: t.map(i => v[i]),
+      color,
+      emissive: 0.35
+    }));
+  }
+
+  // Centerpiece rugged enterprise handheld geometry
+  const handheldParts = [
+    // Main rugged rubberized chassis
+    ...makeBox(0, 0, 0, 1.18, 2.08, 0.28, "#182235", 0.04),
+    // Metallic protective side rails
+    ...makeBox(-0.61, 0, 0.01, 0.08, 1.72, 0.24, "#2d4061", 0.08),
+    ...makeBox(0.61, 0, 0.01, 0.08, 1.72, 0.24, "#2d4061", 0.08),
+    // Tactile amber PTT button on left side
+    ...makeBox(-0.67, 0.28, 0.02, 0.06, 0.42, 0.14, "#ffb84d", 0.55),
+    // Corner shock bumpers
+    ...makeBox(-0.56, 0.99, 0, 0.22, 0.22, 0.33, "#0f1726", 0.02),
+    ...makeBox(0.56, 0.99, 0, 0.22, 0.22, 0.33, "#0f1726", 0.02),
+    ...makeBox(-0.56, -0.99, 0, 0.22, 0.22, 0.33, "#0f1726", 0.02),
+    ...makeBox(0.56, -0.99, 0, 0.22, 0.22, 0.33, "#0f1726", 0.02),
+    // Top barcode/NFC scanner emitter hood
+    ...makeBox(0, 1.07, 0.01, 0.62, 0.14, 0.22, "#1f2e4a", 0.12),
+    ...makeBox(0, 1.14, 0.02, 0.44, 0.04, 0.12, "#38d9ff", 0.9),
+    // Front display bezel
+    ...makeBox(0, 0.08, 0.15, 0.98, 1.56, 0.03, "#0a1324", 0.1),
+    // Rear camera / NFC module
+    ...makeBox(0, 0.46, -0.16, 0.52, 0.38, 0.06, "#253654", 0.1),
+    // Bottom rugged speaker grille
+    ...makeBox(0, -0.82, 0.15, 0.68, 0.12, 0.03, "#253654", 0.12)
+  ];
+
+  // Ambient 3D star/dust particles
+  const particles = Array.from({ length: 110 }, (_, i) => {
+    const a = (i * 2.39996) % (Math.PI * 2);
+    const rad = 2.6 + (i % 13) * 0.42;
+    const y = ((i * 37) % 100) / 100 * 5.2 - 2.6;
+    return {
+      x: Math.cos(a) * rad,
+      y,
+      z: Math.sin(a) * rad,
+      size: 1 + (i % 3) * 0.7,
+      phase: i * 0.6
+    };
+  });
+
+  // Pointer drag & click state
+  let dragging = false;
+  let dragDist = 0;
+  let lastX = 0, lastY = 0;
+  let hitNodes = [];
+
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true;
+    dragDist = 0;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+
+    if (dragging) {
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      dragDist += Math.hypot(dx, dy);
+      cam.targetYaw += dx * 0.0075;
+      cam.targetPitch = Math.max(-0.65, Math.min(0.85, cam.targetPitch + dy * 0.0065));
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dragDist > 6 && autoOrbit) {
+        autoOrbit = false;
+        btnOrbit.classList.remove("active");
+        btnOrbit.innerHTML = "&#9675; Orbit Paused";
+      }
+      return;
+    }
+
+    // Hover hit test
+    let found = null;
+    for (const h of hitNodes) {
+      if (Math.hypot(mx - h.x, my - h.y) <= h.r) {
+        found = h.id;
+        break;
+      }
+    }
+    hoveredId = found;
+    canvas.style.cursor = found ? "pointer" : "grab";
+  });
+
+  canvas.addEventListener("pointerup", e => {
+    if (!dragging) return;
+    dragging = false;
+    if (dragDist < 7) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      for (const h of hitNodes) {
+        if (Math.hypot(mx - h.x, my - h.y) <= h.r) {
+          selectModule(h.id);
+          break;
+        }
+      }
+    }
+  });
+
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    cam.targetZoom = Math.max(0.72, Math.min(1.55, cam.targetZoom - e.deltaY * 0.0007));
+  }, { passive: false });
+
+  // Resize
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Light direction (world space)
+  const lightDir = norm([0.55, 0.78, 0.62]);
+
+  function drawFrame(now) {
+    const t = now * 0.001;
+    if (autoOrbit && !dragging) {
+      cam.targetYaw += 0.0032;
+    }
+
+    // Smooth camera damping
+    cam.yaw += (cam.targetYaw - cam.yaw) * 0.08;
+    cam.pitch += (cam.targetPitch - cam.pitch) * 0.08;
+    cam.zoom += (cam.targetZoom - cam.zoom) * 0.08;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Shift 3D center slightly left on desktop to balance right inspector panel
+    const centerX = W > 900 ? (W - 410) * 0.52 : W * 0.5;
+    const centerY = W > 900 ? H * 0.51 : H * 0.34;
+    const fov = Math.min(W, H) * (W > 900 ? 0.92 : 0.72);
+
+    // Subtle atmospheric radial glow behind centerpiece
+    const coreProj = project(rotatePoint([0, 0, 0], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+    if (coreProj) {
+      const activeMod = MODULES.find(m => m.id === activeId) || MODULES[0];
+      const [ar, ag, ab] = hexToRgb(activeMod.color);
+      const grd = ctx.createRadialGradient(coreProj.x, coreProj.y, 12, coreProj.x, coreProj.y, 260 * cam.zoom);
+      grd.addColorStop(0, `rgba(${ar},${ag},${ab},0.22)`);
+      grd.addColorStop(0.5, `rgba(36, 99, 235, 0.08)`);
+      grd.addColorStop(1, "rgba(5, 8, 17, 0)");
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(coreProj.x, coreProj.y, 260 * cam.zoom, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 1. 3D Holographic floor rings & grid
+    ctx.save();
+    for (const rad of [1.55, 2.55, 3.6]) {
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 72; i++) {
+        const a = (i / 72) * Math.PI * 2;
+        const pt = rotatePoint([Math.cos(a) * rad, -1.55, Math.sin(a) * rad], cam.yaw, cam.pitch);
+        const pr = project(pt, W, H, centerX, centerY, fov);
+        if (!pr) continue;
+        if (!started) { ctx.moveTo(pr.x, pr.y); started = true; }
+        else ctx.lineTo(pr.x, pr.y);
+      }
+      ctx.strokeStyle = rad === 2.55 ? "rgba(56, 217, 255, 0.16)" : "rgba(56, 217, 255, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Radial floor spokes
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const p1 = project(rotatePoint([Math.cos(a)*1.2, -1.55, Math.sin(a)*1.2], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      const p2 = project(rotatePoint([Math.cos(a)*3.6, -1.55, Math.sin(a)*3.6], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      if (p1 && p2) {
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = "rgba(56, 217, 255, 0.06)";
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // 2. Ambient 3D particles
+    for (const pt of particles) {
+      const py = pt.y + Math.sin(t * 0.7 + pt.phase) * 0.12;
+      const pr = project(rotatePoint([pt.x, py, pt.z], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      if (!pr) continue;
+      const alpha = Math.max(0.08, Math.min(0.55, 3.2 / pr.z));
+      ctx.fillStyle = `rgba(125, 224, 255, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(pr.x, pr.y, pt.size * (pr.s / 110), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. Animated 3D data arcs from centerpiece to each satellite
+    const satPositions = {};
+    for (const m of MODULES) {
+      if (m.id === "core") continue;
+      const bob = Math.sin(t * 1.4 + m.pos3d[0]) * 0.14;
+      const pos = [m.pos3d[0], m.pos3d[1] + bob, m.pos3d[2]];
+      satPositions[m.id] = pos;
+
+      const isSel = activeId === m.id || hoveredId === m.id;
+      const [r, g, b] = hexToRgb(m.color);
+
+      // Curved quadratic 3D arc
+      const ctrl = [pos[0] * 0.5, pos[1] * 0.5 + 0.55, pos[2] * 0.5];
+      ctx.beginPath();
+      let started = false;
+      const steps = 28;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const inv = 1 - u;
+        const ax = inv*inv*0 + 2*inv*u*ctrl[0] + u*u*pos[0];
+        const ay = inv*inv*0 + 2*inv*u*ctrl[1] + u*u*pos[1];
+        const az = inv*inv*0 + 2*inv*u*ctrl[2] + u*u*pos[2];
+        const pr = project(rotatePoint([ax, ay, az], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+        if (!pr) continue;
+        if (!started) { ctx.moveTo(pr.x, pr.y); started = true; }
+        else ctx.lineTo(pr.x, pr.y);
+      }
+      ctx.strokeStyle = `rgba(${r},${g},${b},${isSel ? 0.72 : 0.24})`;
+      ctx.lineWidth = isSel ? 2.1 : 1.1;
+      ctx.stroke();
+
+      // Traveling glowing data packet along the arc
+      const pu = (t * 0.42 + (m.pos3d[0] > 0 ? 0.5 : 0)) % 1;
+      const pi = 1 - pu;
+      const px = 2*pi*pu*ctrl[0] + pu*pu*pos[0];
+      const py = 2*pi*pu*ctrl[1] + pu*pu*pos[1];
+      const pz = 2*pi*pu*ctrl[2] + pu*pu*pos[2];
+      const ppr = project(rotatePoint([px, py, pz], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      if (ppr) {
+        ctx.fillStyle = m.color;
+        ctx.shadowColor = m.color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(ppr.x, ppr.y, isSel ? 4.2 : 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // 4. Collect & Z-sort all 3D polygons (handheld + satellites)
+    const drawList = [];
+    const floatY = Math.sin(t * 1.5) * 0.08;
+    const tiltZ = Math.sin(t * 0.9) * 0.04;
+    const ct = Math.cos(tiltZ), st = Math.sin(tiltZ);
+
+    for (const face of handheldParts) {
+      const worldPts = face.pts.map(p => {
+        const x = p[0] * ct - p[1] * st;
+        const y = p[0] * st + p[1] * ct + floatY;
+        return [x, y, p[2]];
+      });
+      const camPts = worldPts.map(p => rotatePoint(p, cam.yaw, cam.pitch));
+      const e1 = sub(camPts[1], camPts[0]);
+      const e2 = sub(camPts[2], camPts[0]);
+      const n = norm(cross(e1, e2));
+      // Backface culling in camera space
+      if (n[2] >= 0.08) continue;
+
+      const projPts = camPts.map(p => project(p, W, H, centerX, centerY, fov));
+      if (projPts.some(p => !p)) continue;
+      const avgZ = camPts.reduce((acc, p) => acc + p[2], 0) / camPts.length;
+      const diff = Math.max(0, dot(n, [-lightDir[0], -lightDir[1], -lightDir[2]]));
+      drawList.push({
+        z: avgZ,
+        pts: projPts,
+        color: face.color,
+        shade: Math.min(1.25, 0.34 + diff * 0.78 + face.emissive),
+        stroke: "rgba(94, 214, 255, 0.18)"
+      });
+    }
+
+    // Satellite 3D sculptures (spinning octahedrons)
+    for (const m of MODULES) {
+      if (m.id === "core") continue;
+      const pos = satPositions[m.id];
+      const isSel = activeId === m.id || hoveredId === m.id;
+      const spin = t * (isSel ? 1.5 : 0.75) + m.pos3d[0];
+      const cs = Math.cos(spin), ss = Math.sin(spin);
+      const r = isSel ? 0.42 : 0.34;
+      const octa = makeOcta(0, 0, 0, r, m.color);
+
+      for (const face of octa) {
+        const worldPts = face.pts.map(p => [
+          p[0]*cs - p[2]*ss + pos[0],
+          p[1] + pos[1],
+          p[0]*ss + p[2]*cs + pos[2]
+        ]);
+        const camPts = worldPts.map(p => rotatePoint(p, cam.yaw, cam.pitch));
+        const e1 = sub(camPts[1], camPts[0]);
+        const e2 = sub(camPts[2], camPts[0]);
+        const n = norm(cross(e1, e2));
+        if (n[2] >= 0.05) continue;
+
+        const projPts = camPts.map(p => project(p, W, H, centerX, centerY, fov));
+        if (projPts.some(p => !p)) continue;
+        const avgZ = camPts.reduce((acc, p) => acc + p[2], 0) / camPts.length;
+        const diff = Math.max(0, dot(n, [-lightDir[0], -lightDir[1], -lightDir[2]]));
+        drawList.push({
+          z: avgZ,
+          pts: projPts,
+          color: m.color,
+          shade: Math.min(1.3, 0.42 + diff * 0.75 + (isSel ? 0.25 : 0)),
+          stroke: isSel ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.22)"
+        });
+      }
+    }
+
+    // Painter's algorithm sort (far to near)
+    drawList.sort((a, b) => b.z - a.z);
+
+    for (const poly of drawList) {
+      const [r, g, b] = hexToRgb(poly.color);
+      const sr = Math.min(255, Math.round(r * poly.shade));
+      const sg = Math.min(255, Math.round(g * poly.shade));
+      const sb = Math.min(255, Math.round(b * poly.shade));
+
+      ctx.beginPath();
+      ctx.moveTo(poly.pts[0].x, poly.pts[0].y);
+      for (let i = 1; i < poly.pts.length; i++) ctx.lineTo(poly.pts[i].x, poly.pts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = `rgb(${sr},${sg},${sb})`;
+      ctx.fill();
+      ctx.strokeStyle = poly.stroke;
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+    }
+
+    // 5. Live holographic screen overlay on the front of the rugged handheld
+    const scrCorners = [
+      [-0.44, 0.80, 0.172],
+      [ 0.44, 0.80, 0.172],
+      [ 0.44,-0.64, 0.172],
+      [-0.44,-0.64, 0.172]
+    ].map(p => {
+      const x = p[0] * ct - p[1] * st;
+      const y = p[0] * st + p[1] * ct + floatY;
+      return rotatePoint([x, y, p[2]], cam.yaw, cam.pitch);
+    });
+    const se1 = sub(scrCorners[1], scrCorners[0]);
+    const se2 = sub(scrCorners[2], scrCorners[0]);
+    const sn = norm(cross(se1, se2));
+    if (sn[2] < -0.05) {
+      const sp = scrCorners.map(p => project(p, W, H, centerX, centerY, fov));
+      if (!sp.some(p => !p)) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(sp[0].x, sp[0].y);
+        ctx.lineTo(sp[1].x, sp[1].y);
+        ctx.lineTo(sp[2].x, sp[2].y);
+        ctx.lineTo(sp[3].x, sp[3].y);
+        ctx.closePath();
+        const sg = ctx.createLinearGradient(sp[0].x, sp[0].y, sp[2].x, sp[2].y);
+        sg.addColorStop(0, "rgba(14, 48, 86, 0.94)");
+        sg.addColorStop(1, "rgba(7, 20, 42, 0.96)");
+        ctx.fillStyle = sg;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 217, 255, 0.72)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Animated telemetry bars inside screen via bilinear interpolation
+        const bilerp = (u, v) => ({
+          x: (1-u)*(1-v)*sp[0].x + u*(1-v)*sp[1].x + u*v*sp[2].x + (1-u)*v*sp[3].x,
+          y: (1-u)*(1-v)*sp[0].y + u*(1-v)*sp[1].y + u*v*sp[2].y + (1-u)*v*sp[3].y
+        });
+
+        // Header strip
+        const h1 = bilerp(0.1, 0.12), h2 = bilerp(0.9, 0.12);
+        ctx.beginPath(); ctx.moveTo(h1.x, h1.y); ctx.lineTo(h2.x, h2.y);
+        ctx.strokeStyle = "rgba(56, 217, 255, 0.55)"; ctx.lineWidth = 2; ctx.stroke();
+
+        // Live signal / triage bars
+        for (let i = 0; i < 5; i++) {
+          const v = 0.28 + i * 0.12;
+          const len = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2.1 + i * 1.1));
+          const a = bilerp(0.12, v);
+          const b = bilerp(0.12 + len * 0.76, v);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = i === 1 ? "#ffb84d" : i === 3 ? "#34d399" : "#38d9ff";
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+        }
+
+        // Scanning laser sweep across screen
+        const sv = (t * 0.45) % 1;
+        const l1 = bilerp(0.04, sv), l2 = bilerp(0.96, sv);
+        ctx.beginPath(); ctx.moveTo(l1.x, l1.y); ctx.lineTo(l2.x, l2.y);
+        ctx.strokeStyle = "rgba(56, 217, 255, 0.48)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 6. Top barcode / NFC holographic scan fan
+    const emitOrigin = project(rotatePoint([0, 1.16 + floatY, 0.02], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+    const fanL = project(rotatePoint([-0.85, 1.85 + floatY, 0.55], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+    const fanR = project(rotatePoint([ 0.85, 1.85 + floatY, 0.55], cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+    if (emitOrigin && fanL && fanR) {
+      const pulse = 0.08 + 0.08 * (0.5 + 0.5 * Math.sin(t * 2.8));
+      ctx.beginPath();
+      ctx.moveTo(emitOrigin.x, emitOrigin.y);
+      ctx.lineTo(fanL.x, fanL.y);
+      ctx.lineTo(fanR.x, fanR.y);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(56, 217, 255, ${pulse.toFixed(3)})`;
+      ctx.fill();
+    }
+
+    // 7. Interactive 3D Floating Callout Labels & Hit Targets
+    hitNodes = [];
+    for (const m of MODULES) {
+      const world = m.id === "core" ? [0, -1.28 + floatY, 0] : [satPositions[m.id][0], satPositions[m.id][1] + 0.58, satPositions[m.id][2]];
+      const hitWorld = m.id === "core" ? [0, floatY, 0] : satPositions[m.id];
+      const pr = project(rotatePoint(world, cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      const hpr = project(rotatePoint(hitWorld, cam.yaw, cam.pitch), W, H, centerX, centerY, fov);
+      if (!pr || !hpr) continue;
+
+      hitNodes.push({ id: m.id, x: hpr.x, y: hpr.y, r: m.id === "core" ? 68 : 42 });
+      hitNodes.push({ id: m.id, x: pr.x, y: pr.y, r: 34 });
+
+      const isSel = activeId === m.id || hoveredId === m.id;
+      const label = m.short.toUpperCase();
+      ctx.font = `600 11px ${getComputedStyle(document.documentElement).getPropertyValue("--mono")}`;
+      const tw = ctx.measureText(label).width;
+      const padX = 10, boxH = 22, boxW = tw + padX * 2 + 12;
+      const bx = pr.x - boxW / 2;
+      const by = pr.y - boxH / 2;
+
+      ctx.save();
+      ctx.fillStyle = isSel ? "rgba(12, 24, 48, 0.94)" : "rgba(8, 14, 28, 0.78)";
+      ctx.strokeStyle = isSel ? m.color : "rgba(147, 167, 198, 0.28)";
+      ctx.lineWidth = isSel ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 999);
+      ctx.fill();
+      ctx.stroke();
+
+      // Status dot
+      ctx.fillStyle = m.color;
+      ctx.beginPath();
+      ctx.arc(bx + 11, pr.y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isSel ? "#ffffff" : "#cbd9ee";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, bx + 20, pr.y + 0.5);
+      ctx.restore();
+    }
+
+    requestAnimationFrame(drawFrame);
+  }
+
+  selectModule("core");
+  requestAnimationFrame(drawFrame);
+})();
+</script>
+</body>
+</html>

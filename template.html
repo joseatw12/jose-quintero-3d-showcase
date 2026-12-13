@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jose Quintero | Technical Support, AI &amp; Apps</title>
+<meta name="description" content="Jose Quintero, Computer Science graduate in Miami: rugged mobile support, machine learning, AI agents and apps.">
+<meta property="og:title" content="Jose Quintero | Technical Support, AI &amp; Apps">
+<meta property="og:description" content="Rugged mobile support, machine learning, AI agents and apps.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2B46D9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B46D9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EJQ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:B;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:I;src:url(fonts/inter-normal-400-800.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:M;src:url(fonts/geistmono-normal-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font-family:I,system-ui,sans-serif;background:#14151A;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+/* Phone: one full-screen card per chapter, swiped sideways */
+.deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;scrollbar-width:none}
+.card::-webkit-scrollbar{display:none}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 22px 10px;flex:none}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bars a{padding:4px 0}.bars i{display:block;height:4px;border-radius:4px;background:currentColor;opacity:.28}.bars .on i{opacity:1}
+.who{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.name{font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none;padding:8px 0}
+.pill{font-size:13.5px;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:99px;padding:8px 16px}
+.in{padding:8px 22px 24px;flex:1 0 auto;width:100%;max-width:620px;margin:0 auto}
+.kick{font:600 11px/1.5 M,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font-family:B,I,sans-serif;font-weight:800;font-size:clamp(29px,8.6vw,38px);line-height:1.05;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
+h2.big{font-size:46px}
+.art{display:flex;justify-content:center;align-items:center;height:clamp(180px,31dvh,320px);margin:10px 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.art svg{display:block;overflow:visible}
+.lead{font-size:15px;line-height:1.55;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stats li{border:1.5px solid currentColor;border-radius:14px;padding:11px 13px;min-width:0}
+.stats b{display:block;font-size:16px;line-height:1.25}.stats span{display:block;font-size:12px;line-height:1.35;margin-top:3px}
+h3{font:600 11px M,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:24px}
+.bul{margin-top:10px}.bul li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;margin-bottom:10px}
+.bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:currentColor;border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tags li{font:600 11px M,ui-monospace,monospace;border:1.5px solid currentColor;border-radius:8px;padding:5px 9px}
+.edu li{border-top:1.5px solid currentColor;padding:10px 0}.edu li:first-child{margin-top:10px}.edu b{display:block;font-size:14.5px}.edu span{display:block;font-size:13px;line-height:1.45;margin-top:2px}
+.proj{margin-top:18px;border-top:1.5px solid currentColor}
+.proj li{border-bottom:1.5px solid currentColor}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:3px;padding:13px 0;text-decoration:none;align-items:baseline}
+.nm{font:800 19px/1.2 B,I,sans-serif;letter-spacing:-.01em}
+.go{font:600 11px M,ui-monospace,monospace;white-space:nowrap}
+a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 10px}
+.tx{grid-column:1/-1;font-size:13.5px;line-height:1.45}
+.tc{grid-column:1/-1;font:400 11px/1.4 M,ui-monospace,monospace;opacity:.85}
+.links{margin-top:22px;display:grid;gap:12px}
+.links a{display:block;text-decoration:none;border:2px solid currentColor;border-radius:16px;padding:15px 18px;background:#fff}
+.links b{display:block;font:800 21px B,I,sans-serif}.links span{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.note{font-size:12px;line-height:1.45;margin-top:22px;opacity:.75}
+.foot{position:sticky;bottom:0;z-index:5;background:var(--bg);display:flex;gap:10px;padding:10px 22px calc(12px + env(safe-area-inset-bottom));flex:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:2px solid var(--ink);font:700 15px I,system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:0 16px;background:transparent;color:var(--ink)}
+.det{flex:0 0 34%}.next{flex:1;background:var(--ink);color:var(--bg)}
+.bar{display:none}
+
+/* Wide screens: every chapter side by side as a colour board */
+@media (min-width:1000px){
+  html,body{height:auto;overflow:visible}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff;padding:18px 28px;position:sticky;top:0;z-index:10;background:#14151A}
+  .bar strong{font-size:18px;letter-spacing:.02em}.bar span{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+  .deck{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:auto;overflow:visible;max-width:1680px;margin:0 auto}
+  .card{grid-column:span 3;height:auto;overflow:visible;scroll-margin-top:72px}
+  #apps,#community,#contact{grid-column:span 4}
+  .top,.next{display:none}
+  .in{padding:26px 22px 18px}
+  h1,h2,h2.big{font-size:clamp(25px,2.1vw,32px);min-height:3.2em;text-wrap:pretty}
+  #apps h2,#community h2,#contact h2{min-height:0}
+  .art{height:250px}
+  .lead{font-size:14px}
+  .foot{position:static;padding:0 22px 22px}
+  .det{flex:1}.det:hover,a.row:hover .go,.links a:hover{filter:brightness(1.15)}
+}
+@media (min-width:1000px) and (max-width:1279px){.card{grid-column:span 6}#apps,#community,#contact{grid-column:span 4}}
+@media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="bar"><div><strong>JOSE QUINTERO</strong><span>Rugged Mobile Support • ML Engineering • AI Operations</span></div><a class="pill" href="#contact">Contact</a></div>
+<main class="deck" id="deck" tabindex="-1">
+<!--CARDS--></main>
+<script src="art.js"></script>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const cards = [...deck.querySelectorAll('.card')];
+  const wide = matchMedia('(min-width:1000px)');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const theme = document.querySelector('meta[name=theme-color]');
+  const index = () => Math.round(deck.scrollLeft / deck.clientWidth);
+
+  function go(id) {
+    const card = document.getElementById(id);
+    if (!card || !cards.includes(card)) return;
+    if (wide.matches) card.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    else deck.scrollTo({ left: cards.indexOf(card) * deck.clientWidth });
+    card.scrollTop = 0;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1)); return; }
+    const b = e.target.closest('.det');
+    if (b) {
+      const box = document.getElementById(b.getAttribute('aria-controls'));
+      box.hidden = !box.hidden;
+      b.setAttribute('aria-expanded', String(!box.hidden));
+      b.textContent = box.hidden ? 'Details' : 'Hide details';
+      if (!box.hidden && !wide.matches) {
+        const card = b.closest('.card');
+        card.scrollTo({ top: box.offsetTop - card.querySelector('.top').offsetHeight - 6, behavior: calm.matches ? 'auto' : 'smooth' });
+      }
+    }
+  });
+  addEventListener('keydown', e => {
+    if (wide.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    const next = cards[index() + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (next) { e.preventDefault(); go(next.id); }
+  });
+  deck.addEventListener('scroll', () => {
+    if (!wide.matches && cards[index()]) theme.content = cards[index()].style.getPropertyValue('--bg');
+  }, { passive: true });
+  if (location.hash) addEventListener('load', () => go(location.hash.slice(1)));
+
+  // 3D art: gentle sway, a full turn when tapped
+  const gemCols = ['#A98BFF', '#FFFFFF', '#6D4AD1', '#D9CCFF'], netCols = ['#3FCB93', '#FFFFFF', '#14151A', '#C6F3DC'];
+  const arts = [...document.querySelectorAll('.art')].map(el => {
+    const a = { el, turn: 0, goal: 0 };
+    el.addEventListener('click', () => { a.goal += Math.PI * 2; });
+    return a;
+  });
+  function draw(a, t) {
+    const kind = a.el.dataset.art, h = a.el.clientHeight, w = Math.min(a.el.clientWidth, h * 1.1);
+    if (!h) return;
+    const sway = calm.matches ? 0 : Math.sin(t / 1400) * 0.28;
+    if (kind === 'device' || kind === 'device2') {
+      device(a.el, { w, h, pal: PAL, yaw: (kind === 'device' ? 0.5 : -0.55) + sway + a.turn, pitch: 0.24, tilt: kind === 'device' ? -0.05 : 0.05 });
+    } else if (kind === 'gem') {
+      gem(a.el, { w: h, h, spin: sway * 2 + a.turn, items: [{ at: [0, 0, 0], r: 1.35, cols: gemCols }] });
+    } else {
+      gem(a.el, { w: h, h, spin: sway + a.turn, links: [[0, 1], [0, 2], [0, 3]], items: [
+        { at: [0, 0, 0], r: .8, cols: netCols }, { at: [-1.5, .5, 0], r: .34, cols: netCols },
+        { at: [1.45, .85, 0], r: .34, cols: netCols }, { at: [.6, -1.35, 0], r: .34, cols: netCols }] });
+    }
+  }
+  const visible = el => { const r = el.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
+  let last = 0;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (t - last < 33) return;
+    last = t;
+    for (const a of arts) if (visible(a.el)) { a.turn += (a.goal - a.turn) * (calm.matches ? 1 : 0.09); draw(a, t); }
+  }
+  arts.forEach(a => draw(a, 0));
+  addEventListener('resize', () => arts.forEach(a => draw(a, 0)));
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

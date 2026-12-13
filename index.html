@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jose Quintero | Technical Support, AI &amp; Apps</title>
-<meta name="description" content="Jose Quintero, Computer Science graduate in Miami: rugged mobile support, machine learning, AI agents and apps.">
-<meta property="og:title" content="Jose Quintero | Technical Support, AI &amp; Apps">
-<meta property="og:description" content="Rugged mobile support, machine learning, AI agents and apps.">
+<title>Jose Quintero | Data &amp; Machine Learning</title>
+<meta name="description" content="Jose Quintero, Computer Science at the University of Miami (December 2026). Machine learning internship, data and AI projects, Python, SQL and PySpark.">
+<link rel="canonical" href="https://joseatw12.github.io/jose-quintero-3d-showcase/">
+<meta property="og:title" content="Jose Quintero | Data &amp; Machine Learning">
+<meta property="og:description" content="Machine learning internship, data and AI projects, Python, SQL and PySpark.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2B46D9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B46D9'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EJQ%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://joseatw12.github.io/jose-quintero-3d-showcase/">
+<meta property="og:image" content="https://joseatw12.github.io/jose-quintero-3d-showcase/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2A43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2A43'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EJQ%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:B;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-display:swap}
@@ -18,92 +24,198 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden}
-body{font-family:I,system-ui,sans-serif;background:#14151A;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-ul{list-style:none}
+body{font-family:I,system-ui,sans-serif;background:#0F2A43;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ul,ol{list-style:none}
 a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 /* Phone: one full-screen card per chapter, swiped sideways */
 .deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 100%;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;scrollbar-width:none}
+.card{--line:rgba(20,40,60,.18);--fill:#fff;flex:0 0 100%;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;scrollbar-width:none}
 .card::-webkit-scrollbar{display:none}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 22px 10px;flex:none}
-.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.bars a{padding:4px 0}.bars i{display:block;height:4px;border-radius:4px;background:currentColor;opacity:.28}.bars .on i{opacity:1}
-.who{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.name{font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none;padding:8px 0}
-.pill{font-size:13.5px;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:99px;padding:8px 16px}
-.in{padding:8px 22px 24px;flex:1 0 auto;width:100%;max-width:620px;margin:0 auto}
-.kick{font:600 11px/1.5 M,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-h1,h2{font-family:B,I,sans-serif;font-weight:800;font-size:clamp(29px,8.6vw,38px);line-height:1.05;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
-.art{display:flex;justify-content:center;align-items:center;height:clamp(180px,31dvh,320px);margin:10px 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.art svg{display:block;overflow:visible}
-.lead{font-size:15px;line-height:1.55;margin-top:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.stats li{border:1.5px solid currentColor;border-radius:14px;padding:11px 13px;min-width:0}
-.stats b{display:block;font-size:16px;line-height:1.25}.stats span{display:block;font-size:12px;line-height:1.35;margin-top:3px}
-h3{font:600 11px M,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:24px}
-.bul{margin-top:10px}.bul li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.55;margin-bottom:10px}
-.bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:currentColor;border-radius:2px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tags li{font:600 11px M,ui-monospace,monospace;border:1.5px solid currentColor;border-radius:8px;padding:5px 9px}
-.edu li{border-top:1.5px solid currentColor;padding:10px 0}.edu li:first-child{margin-top:10px}.edu b{display:block;font-size:14.5px}.edu span{display:block;font-size:13px;line-height:1.45;margin-top:2px}
-.proj{margin-top:18px;border-top:1.5px solid currentColor}
-.proj li{border-bottom:1.5px solid currentColor}
-.row{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:3px;padding:13px 0;text-decoration:none;align-items:baseline}
-.nm{font:800 19px/1.2 B,I,sans-serif;letter-spacing:-.01em}
-.go{font:600 11px M,ui-monospace,monospace;white-space:nowrap}
-a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 10px}
-.tx{grid-column:1/-1;font-size:13.5px;line-height:1.45}
-.tc{grid-column:1/-1;font:400 11px/1.4 M,ui-monospace,monospace;opacity:.85}
-/* Contact: its own screen, only the person and how to reach them */
-.contact{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:#F4F1EA;color:#14151A;padding:calc(14px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
-.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:99px;padding:0 16px}
-.me{max-width:420px;margin:0 auto;text-align:center;padding-top:clamp(14px,4dvh,48px)}
-.me img{display:block;margin:0 auto 20px;width:clamp(148px,27dvh,220px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #14151A}
-.me h2{font-size:clamp(34px,10vw,44px);outline:none}
-.links{margin-top:22px;display:grid;gap:12px;text-align:left}
-.links a{display:block;text-decoration:none;border:2px solid currentColor;border-radius:16px;padding:13px 18px;background:#fff}
-.links b{display:block;font:800 20px B,I,sans-serif}.links span{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
-.foot{position:sticky;bottom:0;z-index:5;background:var(--bg);display:flex;gap:10px;padding:10px 22px calc(12px + env(safe-area-inset-bottom));flex:none}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:2px solid var(--ink);font:700 15px I,system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:0 16px;background:transparent;color:var(--ink)}
-.det{flex:0 0 34%}.next{flex:1;background:var(--ink);color:var(--bg)}
-.bar{display:none}
+#overview,#skills{--line:rgba(255,255,255,.24);--fill:rgba(255,255,255,.07)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 22px 8px;flex:none}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bars a{display:block;padding:10px 0}.bars i{display:block;height:4px;border-radius:4px;background:currentColor;opacity:.22}.bars .on i{opacity:1;background:var(--accent)}
+.who{display:flex;justify-content:space-between;align-items:center}
+.name{font-weight:800;font-size:13px;letter-spacing:.08em;text-decoration:none;padding:12px 0}
+.pill{display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;font-weight:700;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:0 17px}
+.in{padding:8px 22px 28px;flex:1 0 auto;width:100%;max-width:640px;margin:0 auto}
+.kick{font:600 11px/1.6 M,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:B,I,sans-serif;font-weight:800;font-size:clamp(29px,8.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
+h1 span{display:block;font-size:.62em;letter-spacing:-.01em;color:var(--accent);margin-top:6px}
+.lead{font-size:15.5px;line-height:1.6;margin-top:14px}
+.idrow{display:flex;align-items:center;gap:16px;margin-top:8px}
+.idrow h1{margin-top:0;font-size:clamp(27px,7.6vw,36px)}
+.face{display:block;flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9)}
+.idrow+.kick{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts .btn{flex:1 1 140px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.stats li{background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0}
+.stats b{display:block;font-size:14.5px;line-height:1.35}.stats span{display:block;font-size:12px;line-height:1.4;margin-top:4px}
+h3{font:600 11px M,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:28px;color:var(--accent)}
+.main>h3:first-child{margin-top:24px}
+.bul{margin-top:12px}.bul li{position:relative;padding-left:17px;font-size:14.5px;line-height:1.6;margin-bottom:10px}
+.bul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--accent);border-radius:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tags li{font:600 11.5px/1.4 M,ui-monospace,monospace;background:var(--fill);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.chain{margin-top:12px;counter-reset:c}
+.chain li{counter-increment:c;position:relative;padding:0 0 16px 40px}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--accent);color:var(--bg);font:600 12px/27px M,monospace;text-align:center}
+.chain li::after{content:"";position:absolute;left:13px;top:30px;bottom:3px;width:1.5px;background:var(--line)}
+.chain li:last-child{padding-bottom:0}.chain li:last-child::after{display:none}
+.chain b{display:block;font-size:14.5px;line-height:1.4;padding-top:3px}.chain span{display:block;font-size:13.5px;line-height:1.5;margin-top:2px}
+.edu li{border-top:1px solid var(--line);padding:12px 0}.edu li:first-child{margin-top:12px}.edu b{display:block;font-size:14.5px}.edu span{display:block;font-size:13px;line-height:1.5;margin-top:3px}
+.proj{margin-top:14px;border-top:1px solid var(--line)}
+.proj li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:3px;padding:14px 0;text-decoration:none;align-items:center}
+.nm{font:800 19px/1.25 B,I,sans-serif;letter-spacing:-.01em}
+.short{display:none}
+.go{font:600 11px M,ui-monospace,monospace;white-space:nowrap;border:1.5px solid currentColor;border-radius:99px;padding:6px 11px}
+.tx{grid-column:1/-1;font-size:13.5px;line-height:1.5}
+.tc{font:400 11px/1.5 M,ui-monospace,monospace}
+.row .tc{grid-column:1/-1}
+/* Project tiles */
+.show{display:grid;gap:14px;margin-top:22px}
+.show li{min-width:0}
+.show a{display:flex;flex-direction:column;height:100%;text-decoration:none;background:#fff;color:#14202B;border:1px solid rgba(20,40,60,.14);border-radius:18px;overflow:hidden;padding-bottom:16px;box-shadow:0 1px 2px rgba(15,35,55,.06),0 8px 24px rgba(15,35,55,.07);transition:transform .18s,box-shadow .18s}
+.show picture{display:contents}
+.show img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid rgba(20,40,60,.14);background:#EEF2F4}
+.show .nm,.show .tx,.show .tc,.show .see{display:block;padding:0 16px}
+.show .nm{margin-top:14px}.show .tx{margin-top:6px;flex:1}.show .tc{margin-top:10px;color:#4F5D6B}.show .see{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:10px}
 
-/* Wide screens: every chapter side by side as a colour board */
+/* Outside work: small pictures, the video plays when tapped */
+.outside{display:grid;gap:6px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;align-items:start}
+.thumbs figure{min-width:0}
+.thumbs img,.clip{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.clip{position:relative;overflow:hidden;background:#14151A}
+.reel{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;color:#fff}
+.play span{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(15,42,67,.82);font:400 16px/44px I,sans-serif;text-indent:3px}
+.thumbs figcaption{font-size:12px;line-height:1.4;margin-top:8px}
+.games h3{font:800 21px/1.25 B,I,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+
+/* Contact: its own screen, only the person and how to reach them */
+.contact{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:#F3F5F7;color:#10222F;padding:calc(14px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:0 17px}
+.me{max-width:420px;margin:0 auto;text-align:center;padding-top:clamp(14px,4dvh,44px)}
+.me img{display:block;margin:0 auto 20px;width:clamp(140px,25dvh,210px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 28px rgba(15,35,55,.18)}
+.me .kick{color:#0B6169}
+.me h2{font-size:clamp(33px,10vw,42px);outline:none}
+.links{margin-top:22px;display:grid;gap:10px;text-align:left}
+.links a{display:block;text-decoration:none;border:1px solid rgba(20,40,60,.18);border-radius:14px;padding:13px 18px;background:#fff}
+.links b{display:block;font:800 19px B,I,sans-serif}.links span{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+
+.foot{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;padding:10px 22px calc(12px + env(safe-area-inset-bottom));flex:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:1.5px solid var(--ink);font:700 15px I,system-ui,sans-serif;text-decoration:none;padding:0 18px;color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.prev{flex:0 0 56px;padding:0}.next{flex:1}
+.bar{display:none}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:30;background:#fff;color:#10222F;padding:10px 14px;border-radius:10px}
+
+/* Short screens (phones held sideways): slimmer top and bottom */
+@media (max-width:999px) and (max-height:520px){
+  .top{display:flex;align-items:center;gap:16px;padding-bottom:4px;padding-top:calc(4px + env(safe-area-inset-top))}
+  .bars{flex:1}.who{margin:0}.name{display:none}.pill{min-height:36px}
+  .foot{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}.foot .btn{min-height:40px}
+  .face{width:56px;height:56px}
+}
+/* Phones: the three data projects as compact rows, all visible at once */
+@media (max-width:659px){
+  #projects .show{gap:10px}
+  #projects .show a{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:12px;row-gap:3px;padding:12px}
+  #projects .show img{grid-row:1/4;align-self:center;width:92px;aspect-ratio:1;object-fit:cover;border:1px solid rgba(20,40,60,.14);border-radius:10px}
+  #projects .show source{display:none}
+  #projects .show .nm,#projects .show .short,#projects .show .see{display:block;grid-column:2;padding:0;margin:0}
+  #projects .show .nm{font-size:16px}
+  #projects .show .short{font-size:12.5px;line-height:1.4;color:#4F5D6B}
+  #projects .show .see{font-size:12.5px;margin-top:2px}
+  #projects .show .tx,#projects .show .tc{display:none}
+}
+@media (max-width:659px) and (max-height:720px){
+  #projects .lead{font-size:14px;margin-top:8px}
+  #projects .show{margin-top:14px;gap:8px}
+  #projects .show a{padding:8px 10px;grid-template-columns:72px minmax(0,1fr)}
+  #projects .show img{width:72px}
+}
+@media (min-width:660px) and (max-width:999px){
+  .card.wide .in{max-width:860px}
+  .card.wide .show{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Wide screens: one band per chapter under a navigation bar */
 @media (min-width:1000px){
   html,body{height:auto;overflow:visible}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#fff;padding:18px 28px;position:sticky;top:0;z-index:10;background:#14151A}
-  .bar strong{font-size:18px;letter-spacing:.02em}.bar span{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
-  .deck{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:auto;overflow:visible;max-width:1680px;margin:0 auto}
-  .card{grid-column:span 3;height:auto;overflow:visible;scroll-margin-top:72px}
-  #apps,#community{grid-column:span 6}
-  .top,.next{display:none}
-  .in{padding:26px 22px 18px}
-  .card h1,.card h2{font-size:clamp(25px,2.1vw,32px);min-height:3.2em;text-wrap:pretty}
-  .card#apps h2,.card#community h2{min-height:0}
-  .art{height:250px}
-  .lead{font-size:14px}
-  .foot{position:static;padding:0 22px 22px}
-  .det{flex:1}.det:hover,a.row:hover .go,.links a:hover{filter:brightness(1.15)}
+  html{scroll-padding-top:68px}
+  body{background:#fff}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:10;height:68px;padding:0 max(28px,calc((100vw - 1140px)/2));background:#fff;color:#10222F;border-bottom:1px solid #DDE3E8}
+  .brand{text-decoration:none;white-space:nowrap}.brand strong{display:block;font-size:16px;letter-spacing:.01em}.brand span{display:block;font-size:12px;color:#4F5D6B}
+  .bar nav{display:none;gap:2px;font-size:13.5px;font-weight:600}
+  .bar nav a{text-decoration:none;padding:9px 11px;border-radius:9px;white-space:nowrap}
+  .bar nav a:hover{background:#F0F3F5}.bar nav a[aria-current=true]{background:#E5F0EE;color:#0B6169}
+  .ends{display:flex;gap:10px}
+  .solidpill{background:#0F2A43;border-color:#0F2A43;color:#fff}
+  .deck{display:block;height:auto;overflow:visible}
+  .card{height:auto;overflow:visible}
+  .top,.foot{display:none}
+  .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;max-width:1196px;padding:72px 28px}
+  .intro{align-self:start}
+  h1,h2{font-size:40px}
+  .lead{font-size:16.5px}
+  .main>h3:first-child,.main>.show,.main>.stats{margin-top:0}
+  .bul li{font-size:15px}
+  #overview .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;min-height:min(640px,calc(100vh - 68px))}
+  .face{width:132px;height:132px}
+  .idrow{gap:28px}.idrow+.kick{margin-top:28px}
+  .idrow h1{font-size:52px}
+  .acts .btn{flex:0 0 auto;min-width:170px}
+  .stats li{padding:22px 20px}.stats b{font-size:17px}.stats span{font-size:13px}
+  .card.wide .in{display:block}
+  .card.wide .intro{max-width:640px}
+  .card.wide .main{margin-top:32px}
+  .show{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .outside{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .thumbs{gap:16px;margin-top:0}.thumbs figcaption{font-size:13px}
+  .games h3{margin-top:0}
+  .btn:hover,.pill:hover,.links a:hover{filter:brightness(1.12)}
+  .show a:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,35,55,.08),0 16px 36px rgba(15,35,55,.12)}
+  .row:hover .go{background:var(--ink);color:var(--bg)}
 }
-@media (min-width:1000px) and (max-width:1279px){.card{grid-column:span 6}}
-@media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+@media (min-width:1180px){.bar nav{display:flex}}
+@media (prefers-reduced-motion:no-preference){.deck,html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.show a{transition:none}}
+@media print{
+  html,body{height:auto;overflow:visible}
+  .deck{display:block;height:auto;overflow:visible}
+  .card{height:auto;overflow:visible;break-inside:avoid-page}
+  .top,.foot,.bar,.reel,.play,.skip{display:none!important}
+}
 </style>
+<noscript><style>
+html,body{height:auto;overflow:auto}
+#contact[hidden]{display:block!important;position:static}
+.contact .back{display:none}
+.deck{height:auto;align-items:flex-start}
+.card{height:auto}
+@media (max-width:999px){.deck{display:block}.foot{display:none}}
+</style></noscript>
 </head>
 <body>
-<div class="bar"><div><strong>JOSE QUINTERO</strong><span>Rugged Mobile Support • ML Engineering • AI Operations</span></div><a class="pill" href="#contact">Contact</a></div>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="bar"><a class="brand" href="#overview"><strong>Jose Quintero</strong><span>Data &amp; machine learning</span></a><nav aria-label="Sections"><a href="#projects">Data projects</a><a href="#internship">ML internship</a><a href="#ruggear">RugGear</a><a href="#apps">Apps</a><a href="#skills">Skills</a><a href="#personal">Outside work</a></nav><div class="ends"><a class="pill" href="Jose-Quintero-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill solidpill" href="#contact">Contact</a></div></header>
 <main class="deck" id="deck" tabindex="-1">
-<section class="card" id="overview" style="--bg:#2B46D9;--ink:#FFFFFF" aria-label="Overview"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="" aria-label="RugGear"><i></i></a><a href="#frost" class="" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="" aria-label="AI agents"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Computer Science graduate • Miami, FL</p><h1>Hardware Support Meets AI Process Engineering</h1><div class="art" data-art="device" aria-hidden="true"></div><p class="lead">I like problems where software meets real devices and real people: rugged mobile support at RugGear, machine learning at the Frost Institute, and apps and AI agents I build myself.</p><ul class="stats"><li><b>B.A. Comp. Sci.</b><span>University of Miami, Dec 2026</span></li><li><b>EN / ES</b><span>Bilingual</span></li><li><b>Since 2025</b><span>Rugged device support</span></li><li><b>AI Agents</b><span>Personal workflows</span></li></ul><div class="more" id="more-overview" hidden><h3>What I bring</h3><ul class="bul"><li>Quick ramp-up on enterprise mobility: rugged Android handhelds, Wi-Fi/LTE/VoLTE, NFC, barcode and push-to-talk workflows, and accessories.</li><li>Beyond basic Tier 1 support: firmware validation, RMA lifecycles, carrier and R&amp;D escalations, and clear documentation.</li><li>Practical AI agent workflows built as personal projects, with a person approving anything that gets sent or bought.</li></ul><ul class="tags"><li>Enterprise Mobility</li><li>Tier 2 Troubleshooting</li><li>Wi-Fi / IP / RF</li><li>Bilingual EN/ES</li><li>AI Automation</li></ul></div></div><div class="foot"><button class="btn det" aria-expanded="false" aria-controls="more-overview">Details</button><a class="btn next" href="#ruggear">Next: RugGear →</a></div></section>
-<section class="card" id="ruggear" style="--bg:#FFB84D;--ink:#14151A" aria-label="RugGear"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="" aria-label="AI agents"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">RugGear / RGA International • 2025 to now</p><h2>Technical Support Specialist</h2><div class="art" data-art="device2" aria-hidden="true"></div><p class="lead">Hands-on technical ownership for industrial rugged mobile devices across North America and Latin America, from first customer contact through root-cause resolution and R&amp;D escalation.</p><ul class="stats"><li><b>Tier 1 &amp; 2</b><span>Hardware + firmware triage</span></li><li><b>US / CA / LatAm</b><span>Enterprise account support</span></li><li><b>RMA + Certs</b><span>Lifecycle &amp; compliance</span></li><li><b>Cross-team</b><span>Customers and factory R&amp;D</span></li></ul><div class="more" id="more-ruggear" hidden><h3>What I do</h3><ul class="bul"><li>Flash firmware, debug over ADB, and test APIs and hardware keys on rugged push-to-talk devices.</li><li>Troubleshoot rugged Android smartphones, Push-to-Talk (MCPTT/Wave PTX), NFC, UWB, audio accessories and multi-bay chargers.</li><li>Diagnose Wi-Fi, LTE/5G, VoLTE, carrier band and app deployment issues, and reproduce field bugs for engineering.</li><li>Manage RMA intake, hardware testing and replacements, with updates in English and Spanish.</li><li>Coordinate escalations with overseas factory R&amp;D and certification engineers, keeping customers informed.</li></ul><ul class="tags"><li>Rugged Android</li><li>ADB</li><li>RF / Wi-Fi / VoLTE</li><li>NFC &amp; Accessories</li><li>RMA Workflows</li><li>R&amp;D Escalation</li></ul></div></div><div class="foot"><button class="btn det" aria-expanded="false" aria-controls="more-ruggear">Details</button><a class="btn next" href="#frost">Next: Frost &amp; school →</a></div></section>
-<section class="card" id="frost" style="--bg:#C9B8FF;--ink:#14151A" aria-label="Frost &amp; school"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="" aria-label="AI agents"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Frost Institute • May to July 2025</p><h2>Machine Learning Software Engineering Intern</h2><div class="art" data-art="gem" aria-hidden="true"></div><p class="lead">Applied machine learning to healthcare research under Professor Yusen Wu at the University of Miami Frost Institute for Data Science &amp; Computing.</p><ul class="stats"><li><b>Healthcare</b><span>Prediction model research</span></li><li><b>Prof. Y. Wu</b><span>Faculty mentorship</span></li><li><b>Python / PySpark</b><span>Clinical data preparation</span></li><li><b>RAG + LLMs</b><span>Model evaluation</span></li></ul><h3>Education</h3><ul class="edu"><li><b>University of Miami</b><span>B.A. Computer Science, Business Technology minor • Dec 2026</span></li><li><b>Miami Dade College</b><span>A.A. Business Administration • 2021 to 2023</span></li></ul><div class="more" id="more-frost" hidden><h3>What I worked on</h3><ul class="bul"><li>Built and evaluated LLM-based solutions with the Claude and MedGemma APIs, documenting performance and limitations.</li><li>Prepared large clinical datasets for model training in Python and PySpark and validated pipeline outputs.</li><li>Trained embedding models and evaluated RAG pipelines with RAGAS and DeepEval, and presented findings to faculty.</li></ul><ul class="tags"><li>Python</li><li>Machine Learning</li><li>PySpark</li><li>PyTorch</li><li>RAG</li><li>Root-Cause Analysis</li></ul></div></div><div class="foot"><button class="btn det" aria-expanded="false" aria-controls="more-frost">Details</button><a class="btn next" href="#agents">Next: AI agents →</a></div></section>
-<section class="card" id="agents" style="--bg:#8BE3BC;--ink:#14151A" aria-label="AI agents"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Personal AI project • 2026</p><h2>Multi-Agent Personal Assistant</h2><div class="art" data-art="net" aria-hidden="true"></div><p class="lead">A team of AI agents I set up in OpenBot for my own everyday work, with a person approving anything that gets sent or bought.</p><ul class="stats"><li><b>Multi-agent</b><span>Specialized task routing</span></li><li><b>Approval first</b><span>Nothing sent unreviewed</span></li><li><b>20 tasks</b><span>Local vs. cloud model test</span></li><li><b>EN + ES</b><span>Bilingual workflows</span></li></ul><ul class="proj"><li><a class="row" href="https://github.com/joseatw12/multi-agent-personal-assistant" target="_blank" rel="noopener"><span class="nm">The assistant</span><span class="go">GitHub ↗</span><span class="tx">How the team works and what it handles.</span><span class="tc">OpenBot</span></a></li><li><a class="row" href="https://github.com/joseatw12/local-vs-cloud-ai-benchmark" target="_blank" rel="noopener"><span class="nm">Local vs. cloud AI benchmark</span><span class="go">GitHub ↗</span><span class="tx">Can a model on my own computer replace a paid subscription?</span><span class="tc">Automatic grading, synthetic data</span></a></li></ul><div class="more" id="more-agents" hidden><h3>What it does</h3><ul class="bul"><li>Helps with calendar, email triage, price checks and research.</li><li>Benchmark result for my setup: a small cloud model was the more affordable choice, and local models still earn a spot for private documents.</li><li>Supports creative projects such as motion graphics for live church visuals.</li></ul><ul class="tags"><li>Multi-Agent Orchestration</li><li>Human-in-the-Loop</li><li>Model Evaluation</li><li>Workflow Automation</li></ul></div></div><div class="foot"><button class="btn det" aria-expanded="false" aria-controls="more-agents">Details</button><a class="btn next" href="#apps">Next: Apps →</a></div></section>
-<section class="card" id="apps" style="--bg:#FF9B85;--ink:#14151A" aria-label="Apps"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Projects</p><h2>Apps I’ve built</h2><p class="lead">Tools I built to solve real problems, many of them with AI coding agents.</p><ul class="proj"><li><div class="row"><span class="nm">CTA Analyzer</span><span class="go">Private code</span><span class="tx">Pulls structured terms out of clinical trial contracts.</span><span class="tc">Python, FastAPI, Claude API, OCR, React</span></div></li><li><a class="row" href="https://roomforge-spatial-styler.lovable.app" target="_blank" rel="noopener"><span class="nm">RoomForge</span><span class="go">Open ↗</span><span class="tx">Design a room in 3D in the browser and export the floor plan.</span><span class="tc">JavaScript, Three.js</span></a></li><li><div class="row"><span class="nm">Money Glance</span><span class="go">Private</span><span class="tx">A private money dashboard for my phone, with Face ID or Touch ID sign-in.</span><span class="tc">Cloudflare Workers, D1, passkeys</span></div></li><li><div class="row"><span class="nm">Home dashboard</span><span class="go">At home</span><span class="tx">One screen for the TVs, speaker and lights at home.</span><span class="tc">Home Assistant</span></div></li><li><a class="row" href="https://github.com/joseatw12/prostate-cancer-predictor" target="_blank" rel="noopener"><span class="nm">Prostate Cancer Predictor</span><span class="go">GitHub ↗</span><span class="tx">A machine learning demo app.</span><span class="tc">Python, Streamlit</span></a></li></ul></div><div class="foot"><a class="btn next" href="#community">Next: Games &amp; church →</a></div></section>
-<section class="card" id="community" style="--bg:#FFE066;--ink:#14151A" aria-label="Games &amp; church"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#community" class="on" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Projects • Community</p><h2>Games &amp; church tech</h2><p class="lead">Things I make for fun and for the people around me.</p><ul class="proj"><li><a class="row" href="https://trailblaze-daily-grid.lovable.app" target="_blank" rel="noopener"><span class="nm">Trailblaze</span><span class="go">Play ↗</span><span class="tx">A daily path puzzle with a leaderboard.</span><span class="tc">TypeScript, React</span></a></li><li><a class="row" href="https://neon-buzzer-beater.pages.dev" target="_blank" rel="noopener"><span class="nm">Neon Night Court</span><span class="go">Play ↗</span><span class="tx">An original arcade basketball game.</span><span class="tc">TypeScript, React, Cloudflare D1</span></a></li><li><a class="row" href="https://joseatw12.github.io/estudio-biblico/" target="_blank" rel="noopener"><span class="nm">Grupo Semanal</span><span class="go">Open ↗</span><span class="tx">A one-button presenter for a Tuesday Bible study, in Spanish.</span><span class="tc">HTML, JavaScript</span></a></li><li><div class="row"><span class="nm">Youth Huddle visuals</span><span class="go">Live events</span><span class="tx">LED wall and screens for students ages 11 to 17. I also play electric guitar at church.</span><span class="tc">Resolume, ProPresenter</span></div></li></ul></div><div class="foot"><a class="btn next" href="#contact">Next: Contact →</a></div></section>
+<section class="card" id="overview" style="--bg:#0F2A43;--ink:#F4F7FA;--accent:#86D9CD" aria-label="Overview"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="" aria-label="Data projects"><i></i></a><a href="#internship" class="" aria-label="ML internship"><i></i></a><a href="#ruggear" class="" aria-label="RugGear"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#skills" class="" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><div class="idrow"><img class="face" src="images/jose.jpg" width="480" height="480" alt="Portrait of Jose Quintero"><h1>Jose Quintero<span>Data &amp; machine learning</span></h1></div><p class="kick">B.A. Computer Science, University of Miami, December 2026</p><p class="lead">I prepare data, evaluate models and build reporting tools: in a research internship, at work and in my own projects.</p><div class="acts"><a class="btn solid" href="#projects">View projects</a><a class="btn" href="Jose-Quintero-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div></div><div class="main"><ul class="stats"><li><b>Python • SQL • PySpark</b><span>Data preparation and analysis</span></li><li><b>ML internship</b><span>UM Frost Institute, 2025</span></li><li><b>20-task benchmark</b><span>6 AI model setups compared</span></li><li><b>scikit-learn • PyTorch</b><span>Machine learning libraries</span></li></ul></div></div><div class="foot"><a class="btn solid next" href="#projects">Next: Data projects →</a></div></section>
+<section class="card wide" id="projects" style="--bg:#FFFFFF;--ink:#10222F;--accent:#0B6169" aria-label="Data projects"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="" aria-label="ML internship"><i></i></a><a href="#ruggear" class="" aria-label="RugGear"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#skills" class="" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">Selected work</p><h2>Data &amp; AI projects</h2><p class="lead">Turning messy input into answers, and checking whether the answers are right.</p></div><div class="main"><ul class="show "><li><a href="work/ai-benchmark.html"><picture><source media="(max-width:659px)" srcset="work/img/bench-sq.jpg"><img src="work/img/bench.jpg" alt="" width="640" height="400" loading="lazy"></picture><span class="nm">Local vs. cloud AI benchmark</span><span class="tx">Six model setups, 20 automatically graded tasks, compared on quality and speed.</span><span class="short">20 graded tasks: quality and speed</span><span class="tc">Experiment design • Python • Evaluation</span><span class="see">Read the case study →</span></a></li><li><a href="work/cta-analyzer.html"><picture><source media="(max-width:659px)" srcset="work/img/cta-sq.jpg"><img src="work/img/cta-tile.jpg" alt="" width="640" height="400" loading="lazy"></picture><span class="nm">Clinical Trial Contract Analyzer</span><span class="tx">Built for my father’s clinic: turns long trial contracts into structured data and flags what is underpaid.</span><span class="short">Contracts into structured data</span><span class="tc">Document extraction • LLM APIs • Web app</span><span class="see">See how it works →</span></a></li><li><a href="https://github.com/joseatw12/multi-agent-personal-assistant" target="_blank" rel="noopener"><picture><source media="(max-width:659px)" srcset="work/img/agents-sq.jpg"><img src="work/img/agents.jpg" alt="" width="640" height="400" loading="lazy"></picture><span class="nm">AI agent assistant</span><span class="tx">Connects AI models to email and messaging, with my approval before anything is sent or bought.</span><span class="short">AI with approval built in</span><span class="tc">Claude API • MCP servers • Automation</span><span class="see">View on GitHub ↗</span></a></li></ul></div></div><div class="foot"><a class="btn prev" href="#overview" aria-label="Back to Overview">←</a><a class="btn solid next" href="#internship">Next: ML internship →</a></div></section>
+<section class="card" id="internship" style="--bg:#F3F5F7;--ink:#10222F;--accent:#0B6169" aria-label="ML internship"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="on" aria-label="ML internship"><i></i></a><a href="#ruggear" class="" aria-label="RugGear"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#skills" class="" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">Experience • May to July 2025</p><h2>Machine Learning Intern</h2><p class="lead">Machine learning for healthcare research at the Frost Institute for Data Science &amp; Computing, University of Miami, under Professor Yusen Wu.</p><ul class="tags"><li>Python</li><li>PySpark</li><li>Embeddings</li><li>RAG</li><li>RAGAS</li><li>DeepEval</li><li>Claude API</li><li>MedGemma</li></ul></div><div class="main"><h3>From raw data to findings</h3><ol class="chain"><li><b>Filter</b><span>A large, multi-category neurology database, narrowed to the records the research needed</span></li><li><b>Prepare</b><span>Thousands of rows cleaned and prepared with Python and PySpark in Google Colab</span></li><li><b>Train</b><span>Embedding models (text turned into numbers a computer can compare)</span></li><li><b>Evaluate</b><span>Model quality measured with RAGAS and DeepEval</span></li><li><b>Present</b><span>Findings explained to faculty and non-technical stakeholders</span></li></ol><h3>Also</h3><ul class="bul"><li>Built and evaluated language-model solutions with the Claude and MedGemma APIs, documenting performance, assumptions and limitations.</li></ul></div></div><div class="foot"><a class="btn prev" href="#projects" aria-label="Back to Data projects">←</a><a class="btn solid next" href="#ruggear">Next: RugGear →</a></div></section>
+<section class="card" id="ruggear" style="--bg:#FFFFFF;--ink:#10222F;--accent:#0B6169" aria-label="RugGear"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="on" aria-label="ML internship"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#skills" class="" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">RugGear (RGA International) • March 2025 to present</p><h2>Technical Support Specialist</h2><p class="lead">Rugged Android devices for business customers, from the first report to the root cause, plus the data side of support.</p><ul class="tags"><li>Postgres</li><li>Excel reporting</li><li>Root-cause analysis</li><li>Android / ADB</li><li>Customer support</li></ul></div><div class="main"><h3>Case-tracking dashboard I built</h3><ol class="chain"><li><b>Support cases</b><span>Stored in a Postgres database (Supabase)</span></li><li><b>Daily view</b><span>Active, overdue and closed cases</span></li><li><b>Weekly report</b><span>Excel report for the team, produced automatically</span></li></ol><h3>Day to day</h3><ul class="bul"><li>Diagnose Android firmware issues on 10+ field devices with ADB and QFIL (tools for reading logs and loading firmware), and document findings.</li><li>Tested 4 third-party platform integrations: Motorola Wave PTX, Zello, TASSTA and Mobile Tornado.</li><li>Turn device logs and test results into reproducible issue reports for engineering, using AI tools to speed up documentation and analysis.</li><li>Manage returns, hardware testing and replacements, with updates in English and Spanish.</li></ul></div></div><div class="foot"><a class="btn prev" href="#internship" aria-label="Back to ML internship">←</a><a class="btn solid next" href="#apps">Next: Apps →</a></div></section>
+<section class="card wide" id="apps" style="--bg:#F3F5F7;--ink:#10222F;--accent:#0B6169" aria-label="Apps"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="on" aria-label="ML internship"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#skills" class="" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">More things I built</p><h2>Apps I’ve built</h2><p class="lead">Tools that solve my own everyday problems, many of them built with AI coding agents.</p></div><div class="main"><ul class="show "><li><a href="work/money-glance.html"><img src="work/img/money-tile.jpg" alt="" width="640" height="400" loading="lazy"><span class="nm">Money Glance</span><span class="tx">What I can spend before payday, in one look. Try the demo with sample numbers.</span><span class="short">What I can spend, in one look</span><span class="tc">JavaScript • Cloudflare • Passkeys</span><span class="see">Try the demo →</span></a></li><li><a href="work/home-dashboard.html"><img src="work/img/home-tile.jpg" alt="" width="640" height="400" loading="lazy"><span class="nm">Home Dashboard</span><span class="tx">TVs, speaker and lights in one screen, on a server running at home.</span><span class="short">My home, one screen</span><span class="tc">Home Assistant • Mac mini</span><span class="see">See how it works →</span></a></li><li><a href="work/roomforge.html"><img src="work/img/room-tile.jpg" alt="" width="640" height="400" loading="lazy"><span class="nm">RoomForge</span><span class="tx">Design a room in 3D with a matching floor plan, in the browser.</span><span class="short">3D rooms and floor plans</span><span class="tc">JavaScript • Three.js</span><span class="see">See how it works →</span></a></li></ul></div></div><div class="foot"><a class="btn prev" href="#ruggear" aria-label="Back to RugGear">←</a><a class="btn solid next" href="#skills">Next: Skills →</a></div></section>
+<section class="card" id="skills" style="--bg:#0F2A43;--ink:#F4F7FA;--accent:#86D9CD" aria-label="Skills"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="on" aria-label="ML internship"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#skills" class="on" aria-label="Skills"><i></i></a><a href="#personal" class="" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">Toolbox</p><h2>Skills &amp; education</h2><p class="lead">B.A. in Computer Science with a Business Technology minor, finishing December 2026.</p></div><div class="main"><h3>Data &amp; analytics</h3><ul class="tags"><li>SQL</li><li>Python (Pandas, NumPy)</li><li>PySpark</li><li>Postgres</li><li>Excel reporting</li><li>Data cleaning &amp; validation</li><li>Data pipelines</li></ul><h3>Machine learning</h3><ul class="tags"><li>scikit-learn</li><li>PyTorch</li><li>Embeddings</li><li>Model evaluation</li><li>RAG</li><li>LLM applications</li></ul><h3>Engineering</h3><ul class="tags"><li>Git</li><li>Docker</li><li>AWS (basic)</li><li>Linux</li><li>FastAPI</li><li>REST APIs</li><li>Bash</li><li>JavaScript</li><li>Java</li></ul><h3>Education</h3><ul class="edu"><li><b>University of Miami</b><span>B.A. Computer Science, Business Technology minor • December 2026</span><span>Coursework: Data Structures &amp; Algorithms, Discrete Mathematics, Advanced Programming with Generative AI, Programming II (Java)</span></li><li><b>Miami Dade College</b><span>A.A. Business Administration • 2021 to 2023</span></li></ul><h3>Languages</h3><ul class="tags"><li>English (native)</li><li>Spanish (native)</li></ul></div></div><div class="foot"><a class="btn prev" href="#apps" aria-label="Back to Apps">←</a><a class="btn solid next" href="#personal">Next: Outside work →</a></div></section>
+<section class="card wide" id="personal" style="--bg:#FFFFFF;--ink:#10222F;--accent:#0B6169" aria-label="Outside work"><header class="top"><div class="bars"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#projects" class="on" aria-label="Data projects"><i></i></a><a href="#internship" class="on" aria-label="ML internship"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#skills" class="on" aria-label="Skills"><i></i></a><a href="#personal" class="on" aria-label="Outside work"><i></i></a></div><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><div class="intro"><p class="kick">Personal side</p><h2>Outside work</h2><p class="lead">I volunteer with my church’s youth program (ages 11 to 17), play electric guitar there, and make things for people I know.</p></div><div class="main"><div class="outside"><div class="thumbs"><figure><div class="clip"><video class="reel" playsinline controls preload="none" width="720" height="1280" poster="images/huddle-poster.jpg" aria-label="Christmas Huddle visuals playing on the LED wall and screens"><source src="images/huddle.mp4" type="video/mp4"></video></div><figcaption>Christmas visuals I made and ran on our youth night LED wall</figcaption></figure><figure><img src="images/gift-table.jpg" width="720" height="795" loading="lazy" alt="Mockup of a wedding table with two scan-to-gift cards beside candles and flowers"><figcaption>Wedding gift cards: table mockup</figcaption></figure><figure><img src="images/gift-card.jpg" width="720" height="960" loading="lazy" alt="Printed scan-to-gift card standing on a desk"><figcaption>The printed card (code blurred)</figcaption></figure></div><div class="games"><h3>Games and small tools</h3><ul class="proj"><li><a class="row" href="https://trailblaze-daily-grid.pages.dev" target="_blank" rel="noopener"><span class="nm">Trailblaze</span><span class="go">Play ↗</span><span class="tx">A daily path puzzle.</span><span class="tc">TypeScript, React, Cloudflare</span></a></li><li><a class="row" href="https://neon-buzzer-beater.pages.dev" target="_blank" rel="noopener"><span class="nm">Neon Night Court</span><span class="go">Play ↗</span><span class="tx">An original arcade basketball game.</span><span class="tc">TypeScript, React, Cloudflare D1</span></a></li><li><a class="row" href="https://joseatw12.github.io/estudio-biblico/" target="_blank" rel="noopener"><span class="nm">Grupo Semanal</span><span class="go">Open ↗</span><span class="tx">A one-button presenter for a Tuesday Bible study, in Spanish.</span><span class="tc">HTML, JavaScript</span></a></li></ul></div></div></div></div><div class="foot"><a class="btn prev" href="#skills" aria-label="Back to Skills">←</a><a class="btn solid next" href="#contact">Next: Contact →</a></div></section>
 </main>
-<section class="contact" id="contact" aria-labelledby="contact-name" hidden><a class="back" href="#overview">← Back to portfolio</a><div class="me"><img src="images/jose.jpg" width="480" height="480" alt="Portrait of Jose Quintero"><p class="kick">Contact</p><h2 id="contact-name" tabindex="-1">Jose Quintero</h2><p class="lead">Technical Support Specialist and Computer Science graduate.<br>Miami, FL • English and Spanish</p><ul class="links"><li><a href="mailto:joseatw12@gmail.com"><b>Email</b><span>joseatw12@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/joseq-tech/" target=_blank rel=noopener><b>LinkedIn</b><span>linkedin.com/in/joseq-tech</span></a></li><li><a href="https://github.com/joseatw12" target=_blank rel=noopener><b>GitHub</b><span>github.com/joseatw12</span></a></li></ul></div></section>
+<section class="contact" id="contact" aria-labelledby="contact-name" hidden><a class="back" href="#overview">← Back to portfolio</a><div class="me"><img src="images/jose.jpg" width="480" height="480" alt="Portrait of Jose Quintero"><p class="kick">Contact</p><h2 id="contact-name" tabindex="-1">Jose Quintero</h2><p class="lead">Data and machine learning. Computer Science, University of Miami, December 2026.<br>Miami, FL • English and Spanish</p><ul class="links"><li><a href="mailto:joseatw12@gmail.com"><b>Email</b><span>joseatw12@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/joseq-tech/" target=_blank rel=noopener><b>LinkedIn</b><span>linkedin.com/in/joseq-tech</span></a></li><li><a href="https://github.com/joseatw12" target=_blank rel=noopener><b>GitHub</b><span>github.com/joseatw12</span></a></li><li><a href="Jose-Quintero-Resume.pdf" target=_blank rel=noopener><b>Resume</b><span>One page, PDF</span></a></li></ul></div></section>
 
-<script src="art.js"></script>
 <script>
 (() => {
   const deck = document.getElementById('deck');
@@ -111,7 +223,11 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
   const wide = matchMedia('(min-width:1000px)');
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const theme = document.querySelector('meta[name=theme-color]');
-  const index = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const links = [...document.querySelectorAll('.bar nav a')];
+  const index = () => Math.max(0, Math.min(cards.length - 1, Math.round(deck.scrollLeft / (deck.clientWidth || 1))));
+  let current = cards[0];
+
+  const paint = () => { theme.content = wide.matches ? '#FFFFFF' : current.style.getPropertyValue('--bg'); };
 
   // Contact is its own screen with its own address (#contact), so Back works
   const contact = document.getElementById('contact'), bar = document.querySelector('.bar'), title = document.title;
@@ -123,86 +239,85 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
     deck.inert = bar.inert = open;
     document.documentElement.style.overflow = open ? 'hidden' : '';
     document.title = open ? 'Contact | Jose Quintero' : title;
-    theme.content = open ? '#F4F1EA' : (cards[wide.matches ? 0 : index()] || cards[0]).style.getPropertyValue('--bg');
-    if (open) { contact.scrollTop = 0; contact.querySelector('h2').focus({ preventScroll: true }); }
-    else fromSite = false;
+    if (open) { theme.content = '#F3F5F7'; contact.scrollTop = 0; contact.querySelector('h2').focus({ preventScroll: true }); }
+    else { fromSite = false; paint(); }
   }
   addEventListener('hashchange', screen);
 
-  function go(id) {
+  // Jumps to a chapter; "instant" is used when a page loads or the screen turns
+  function go(id, instant) {
     const card = document.getElementById(id);
     if (!card || !cards.includes(card)) return;
-    if (wide.matches) card.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
-    else deck.scrollTo({ left: cards.indexOf(card) * deck.clientWidth });
+    const behavior = instant || calm.matches ? 'instant' : 'smooth';
+    if (wide.matches) card.scrollIntoView({ behavior });
+    else deck.scrollTo({ left: cards.indexOf(card) * deck.clientWidth, behavior });
     card.scrollTop = 0;
   }
+  const remember = id => history.replaceState(history.state, '', id === cards[0].id ? location.pathname + location.search : '#' + id);
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) {
-      e.preventDefault();
-      const id = a.getAttribute('href').slice(1);
-      if (id === 'contact') { if (location.hash !== '#contact') { fromSite = true; location.hash = 'contact'; } }
-      else if (a.classList.contains('back')) {
-        if (fromSite) history.back(); else { history.replaceState(null, '', location.pathname); screen(); }
-      } else go(id);
-      return;
-    }
-    const b = e.target.closest('.det');
-    if (b) {
-      const box = document.getElementById(b.getAttribute('aria-controls'));
-      box.hidden = !box.hidden;
-      b.setAttribute('aria-expanded', String(!box.hidden));
-      b.textContent = box.hidden ? 'Details' : 'Hide details';
-      if (!box.hidden && !wide.matches) {
-        const card = b.closest('.card');
-        card.scrollTo({ top: box.offsetTop - card.querySelector('.top').offsetHeight - 6, behavior: calm.matches ? 'auto' : 'smooth' });
-      }
-    }
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    if (id === 'contact') { if (location.hash !== '#contact') { fromSite = true; location.hash = 'contact'; } }
+    else if (a.classList.contains('back')) {
+      if (fromSite) history.back(); else { history.replaceState(null, '', location.pathname); screen(); }
+    } else { go(id); if (wide.matches) remember(id); }
   });
   addEventListener('keydown', e => {
     if (!contact.hidden) { if (e.key === 'Escape') contact.querySelector('.back').click(); return; }
-    if (wide.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    if (wide.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.target.closest('video')) return;
     const next = cards[index() + (e.key === 'ArrowRight' ? 1 : -1)];
     if (next) { e.preventDefault(); go(next.id); }
   });
-  deck.addEventListener('scroll', () => {
-    if (!wide.matches && cards[index()]) theme.content = cards[index()].style.getPropertyValue('--bg');
-  }, { passive: true });
-  if (location.hash === '#contact') screen();
-  else if (location.hash) addEventListener('load', () => go(location.hash.slice(1)));
 
-  // 3D art: gentle sway, a full turn when tapped
-  const gemCols = ['#A98BFF', '#FFFFFF', '#6D4AD1', '#D9CCFF'], netCols = ['#3FCB93', '#FFFFFF', '#14151A', '#C6F3DC'];
-  const arts = [...document.querySelectorAll('.art')].map(el => {
-    const a = { el, turn: 0, goal: 0 };
-    el.addEventListener('click', () => { a.goal += Math.PI * 2; });
-    return a;
+  // Phone: keep the address on the card being read, so reload and Back return to it
+  let settle, turning, keep = null;
+  deck.addEventListener('scroll', () => {
+    if (wide.matches || !contact.hidden || keep) return;
+    clearTimeout(settle);
+    settle = setTimeout(() => { if (contact.hidden && location.hash !== '#contact') { current = cards[index()]; remember(current.id); paint(); } }, 140);
+  }, { passive: true });
+
+  // Computer: light up the section being read
+  addEventListener('scroll', () => {
+    if (!wide.matches) return;
+    const past = cards.filter(c => c.getBoundingClientRect().top < innerHeight * .4);
+    current = innerHeight + scrollY >= document.documentElement.scrollHeight - 4 ? cards[cards.length - 1] : past[past.length - 1] || cards[0];
+    links.forEach(a => a.setAttribute('aria-current', String(a.hash === '#' + current.id)));
+  }, { passive: true });
+
+  // Turning the phone or resizing keeps the same chapter in view
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    keep = keep || current;   // scrolling caused by the turn itself is ignored until we are back on it
+    clearTimeout(settle);
+    clearTimeout(turning);
+    turning = setTimeout(() => { go(keep.id, true); current = keep; keep = null; remember(current.id); paint(); }, 200);
   });
-  function draw(a, t) {
-    const kind = a.el.dataset.art, h = a.el.clientHeight, w = Math.min(a.el.clientWidth, h * 1.1);
-    if (!h) return;
-    const sway = calm.matches ? 0 : Math.sin(t / 1400) * 0.28;
-    if (kind === 'device' || kind === 'device2') {
-      device(a.el, { w, h, pal: PAL, yaw: (kind === 'device' ? 0.5 : -0.55) + sway + a.turn, pitch: 0.24, tilt: kind === 'device' ? -0.05 : 0.05 });
-    } else if (kind === 'gem') {
-      gem(a.el, { w: h, h, spin: sway * 2 + a.turn, items: [{ at: [0, 0, 0], r: 1.35, cols: gemCols }] });
-    } else {
-      gem(a.el, { w: h, h, spin: sway + a.turn, links: [[0, 1], [0, 2], [0, 3]], items: [
-        { at: [0, 0, 0], r: .8, cols: netCols }, { at: [-1.5, .5, 0], r: .34, cols: netCols },
-        { at: [1.45, .85, 0], r: .34, cols: netCols }, { at: [.6, -1.35, 0], r: .34, cols: netCols }] });
-    }
+
+  const start = location.hash.slice(1);
+  if (start === 'contact') screen();
+  else if (start) {
+    const land = () => { const c = document.getElementById(start); if (cards.includes(c)) { current = c; go(start, true); paint(); } };
+    land();
+    addEventListener('load', land);
   }
-  const visible = el => { const r = el.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; };
-  let last = 0;
-  function frame(t) {
-    requestAnimationFrame(frame);
-    if (t - last < 33) return;
-    last = t;
-    for (const a of arts) if (visible(a.el)) { a.turn += (a.goal - a.turn) * (calm.matches ? 1 : 0.09); draw(a, t); }
+
+  // The video waits as a picture and plays when tapped
+  const reel = document.querySelector('.reel');
+  if (reel) {
+    reel.controls = false;
+    const play = document.createElement('button');
+    play.type = 'button'; play.className = 'play'; play.setAttribute('aria-label', 'Play the Christmas visuals video');
+    play.innerHTML = '<span aria-hidden="true">▶</span>';
+    play.addEventListener('click', () => { play.remove(); reel.controls = true; reel.muted = true; reel.loop = true; reel.play().catch(() => {}); reel.focus(); });
+    reel.after(play);
+    // stop it once it leaves the screen
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) reel.pause(); })).observe(reel);
   }
-  arts.forEach(a => draw(a, 0));
-  addEventListener('resize', () => arts.forEach(a => draw(a, 0)));
-  requestAnimationFrame(frame);
 })();
 </script>
 </body>

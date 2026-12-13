@@ -1,0 +1,167 @@
+{
+   "bytes" : 239204,
+   "models" : {
+      "bedDouble" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 23368,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 18636,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "c49b33e7d797d2ba1111895587dba7ff63b17a712eb9b4ceeb40a598f73e476c",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/bedDouble.glb"
+      },
+      "bedSingle" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 18636,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 0,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "ca00c63f9a12da3138d902b2f5f18e0360fb6e8a5ac42ccb4bc3f185724b65d1",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/bedSingle.glb"
+      },
+      "bookcaseClosedDoors" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 22644,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 73276,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "ff33f535acdb1825c0e958a293642b39665adcae0b1317b650e83d2bb687f4e2",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/bookcaseClosedDoors.glb"
+      },
+      "bookcaseOpen" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 18020,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 207008,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "750702218d68c062b15dfef6ab06a4014d1cfa8bd05f02e57c53b7e13bec157c",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/bookcaseOpen.glb"
+      },
+      "cabinetBedDrawerTable" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 12200,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 42004,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "fec6271639df5aff9f8ac75d6679385eab2abb7c8d2f51abeba3ed689ddb6f0d",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/cabinetBedDrawerTable.glb"
+      },
+      "cabinetTelevision" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 10524,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 123468,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "811719593d676ff76f7b5904d52c845ce0396af2bc9a6a2636c4818ead320b99",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/cabinetTelevision.glb"
+      },
+      "chair" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 10756,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 142188,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/chair.glb"
+      },
+      "chairDesk" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 39016,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 167992,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "46406619186034cbe92b19b79a5f1a8e3f442a17a70a7524ef2c0ad0f35095c6",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/chairDesk.glb"
+      },
+      "desk" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 15048,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 152944,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "0164fe828f028b321730fb8c74502e353583f751be74da1682d42fff7d3c5a42",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/desk.glb"
+      },
+      "lampRoundFloor" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 6600,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 232604,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/lampRoundFloor.glb"
+      },
+      "loungeChair" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 9648,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 105564,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "ddfe6bc4b3451bca61666d7b614552d6ed2a03d82fc76244b72ae3155874dc6c",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/loungeChair.glb"
+      },
+      "loungeSofa" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 9644,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 95920,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "1886b811c0d3ad0d8525a4fd43adf4112c497c8e0ed906f06877ca3517f4c7dd",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/loungeSofa.glb"
+      },
+      "pottedPlant" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 7576,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 225028,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/pottedPlant.glb"
+      },
+      "sideTableDrawers" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 19072,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 54204,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "911145653c11b103b2c2e84f3d019205d1886186015c3b52aceddc3801ae8fdf",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/sideTableDrawers.glb"
+      },
+      "table" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 8196,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 133992,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "ff1a94498d023957f4bc3ff6f55a7a82977d336dbf01a573b3364f03afe5ff61",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/table.glb"
+      },
+      "tableCoffee" : {
+         "author" : "Kenney (www.kenney.nl)",
+         "length" : 8256,
+         "license" : "CC0 1.0 Universal (public domain)",
+         "licenseUrl" : "https://creativecommons.org/publicdomain/zero/1.0/",
+         "offset" : 115212,
+         "origin" : "https://kenney.nl/assets/furniture-kit",
+         "sha256" : "e38bea760fbd514efbb75528d09b4752c91af44677bbb97e6d4386c263525179",
+         "source" : "Kenney Furniture Kit 2.0, Models/GLTF format/tableCoffee.glb"
+      }
+   },
+   "note" : "Each model is a GLB stored at [offset, offset+length) in the pack. All models CC0; credit is optional but given in the app.",
+   "pack" : "kenney-furniture.json"
+}

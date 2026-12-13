@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clinical Trial Contract Analyzer | Jose Quintero</title>
+<meta name="description" content="A private web app I built for my father’s clinic. A research site adds a sponsor’s clinical trial agreement, budget and protocol, and the app shows what is unpaid or underpaid and drafts the negotiation memo.">
+<meta name="theme-color" content="#0F2A43">
+<link rel="canonical" href="https://joseatw12.github.io/jose-quintero-3d-showcase/work/cta-analyzer.html">
+<meta property="og:title" content="Clinical Trial Contract Analyzer | Jose Quintero">
+<meta property="og:description" content="A private web app I built for my father’s clinic. A research site adds a sponsor’s clinical trial agreement, budget and protocol, and the app shows what is unpaid or underpaid and drafts the negotiation memo.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://joseatw12.github.io/jose-quintero-3d-showcase/images/og.jpg">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="work.css">
+<style>.app{background:#F8FAFB;border:1px solid var(--line);box-shadow:0 8px 24px rgba(15,35,55,.08);border-radius:20px;padding:16px;margin-top:16px}
+.apphead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #d5dde0;padding-bottom:12px;margin-bottom:14px}.apphead strong{background:#0B5F66;color:#fff;border-radius:8px;padding:4px 10px;font-size:14px}.apphead span{font-size:13px;color:#5b6670}.apphead .demo{margin-left:auto;font:600 10px M,monospace;border:1.5px dashed #5b6670;border-radius:99px;padding:3px 9px}
+.app h3{font-size:19px;line-height:1.25}.muted{color:#5b6670;font-size:13.5px;margin-top:4px}
+.files{margin-top:12px;display:grid;gap:8px}.files li{background:#fff;border:1px solid #d5dde0;border-radius:10px;padding:11px 12px;font-size:13.5px;display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}.files span{font:600 10px M,monospace;background:#E3F0F1;color:#0B5F66;border-radius:6px;padding:4px 6px}
+.app .cta{background:#0B5F66;border-color:#0B5F66}.app .cta.plain{background:#fff;color:#14151A;border-color:#8a949c}
+.pipe{margin-top:12px;display:grid;gap:8px}.pipe li{background:#fff;border:1px solid #d5dde0;border-radius:10px;padding:11px 12px;font-size:14px;color:#8a949c}.pipe li.on{color:#14151A;border-color:#0B5F66;font-weight:700}.pipe li.on::after{content:" ✓";color:#0B5F66}
+.tabs{display:flex;gap:6px;margin-top:14px;background:#EAEFF1;padding:5px;border-radius:12px}.tabs button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;font:700 13.5px I,sans-serif;color:#5b6670;cursor:pointer}.tabs button[aria-selected=true]{background:#fff;color:#14151A}
+.issues{display:grid;gap:10px;margin-top:12px}.issue{background:#fff;border:1px solid #d5dde0;border-radius:14px;padding:13px;display:grid;grid-template-columns:1fr auto;gap:6px 10px}.issue b{grid-column:1/-1;font-size:14.5px;line-height:1.35}.issue p,.issue q{grid-column:1/-1;font-size:13px}.issue q{color:#5b6670;font-style:italic;border-left:3px solid #d5dde0;padding-left:8px}.issue em{font-style:normal;font-weight:800;grid-row:1;grid-column:2;justify-self:end}
+.badge{justify-self:start;grid-row:1;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:#FDF0D5;color:#8a5300}.badge.b1{background:#FBE3E0;color:#9b2c1d}.badge.b2{background:#E3ECFB;color:#1f4aa8}
+.memo{background:#fff;border:1px solid #d5dde0;border-radius:14px;padding:16px;margin-top:12px;font-size:13.5px}.memo p{margin-bottom:10px}.memo ul{list-style:disc;padding-left:18px;margin-bottom:10px}</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><a class="back" href="../#projects">← Back to portfolio</a>
+<p class="kick">Built for my father’s clinic</p><h1>Clinical Trial Contract Analyzer</h1><p class="lead">A private web app I built for my father’s clinic. A research site adds a sponsor’s clinical trial agreement, budget and protocol, and the app shows what is unpaid or underpaid and drafts the negotiation memo.</p>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>Claude API</li><li>OCR</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Google Gemini</li></ul></div></header>
+<main><div class="wrap">
+<p class="note"><b>The real one is private.</b> Everything below is a mockup: the study, sponsor, files and prices are invented.</p><section><h2>Try how it works</h2><p class="sub">Press the button and watch a made-up study go through.</p><div class="app" id="demo">
+<div class="apphead"><strong>CTA Analyzer</strong><span>Demo Research Site</span><span class="demo">SAMPLE DATA</span></div>
+<div data-step="1"><h3>New study</h3><p class="muted">Add the three files the sponsor sent.</p>
+<ul class="files"><li><span>PDF</span>Agreement_DEMO-001.pdf</li><li><span>XLS</span>Budget_DEMO-001.xlsx</li><li><span>PDF</span>Protocol_DEMO-001.pdf</li></ul>
+<button class="cta" id="run">Analyze the study</button></div>
+<div data-step="2" hidden><h3>Reading the files…</h3><ol class="pipe"><li>Contract clauses</li><li>Budget lines</li><li>Protocol visits</li><li>Gaps and risks</li><li>Negotiation memo</li></ol></div>
+<div data-step="3" hidden><h3>DEMO-001 asthma study</h3><p class="muted">Example Pharma (fictional) · about <b>$10,540</b> to ask for</p>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="issues">Issues (4)</button><button role="tab" aria-selected="false" data-tab="memo">Memo</button></div>
+<ul class="issues" data-panel="issues"><li class="issue"><span class="badge b0">Underpaid</span><b>Screen failure pays less than the screening visit</b><em>≈ $5,200</em><p>A patient who does not qualify has still had the whole visit. Ask for the full visit fee.</p><q>Screen failure: $250.00. Screening visit: $900.00.</q></li><li class="issue"><span class="badge b1">Not paid</span><b>Lab sample shipping has no fee</b><em>≈ $1,440</em><p>The protocol asks for shipping after each blood draw, and the budget has no line for it.</p><q>Samples are shipped frozen on the day of collection.</q></li><li class="issue"><span class="badge b2">Cash flow</span><b>First payment arrives too late</b><em>≈ $3,000</em><p>Payments start months after the first visit. Ask for a start-up payment on signature.</p><q>Payments are made quarterly in arrears.</q></li><li class="issue"><span class="badge b1">Not paid</span><b>Record storage is required but unpaid</b><em>≈ $900</em><p>The agreement keeps files for years with no storage fee.</p><q>Site shall retain records for fifteen years.</q></li></ul>
+<div class="memo" data-panel="memo" hidden><p>Dear Example Pharma team,</p><p>Thank you for inviting our site to DEMO-001. Before we sign, we ask for these changes:</p>
+<ul><li>Pay screen failures at the full screening visit fee.</li><li>Add a shipping fee for each set of lab samples.</li><li>Add a start-up payment due on signature.</li><li>Add a one-time record storage fee.</li></ul><p>We look forward to working with you.</p></div>
+<button class="cta plain" id="again">Start over</button></div></div></section><section><h2>Behind the button</h2><ol class="steps"><li><b>Upload</b>The research site adds the agreement, the budget spreadsheet and the study protocol.</li><li><b>Read</b>It pulls out contract clauses, budget lines and every visit and procedure in the protocol.</li><li><b>Compare</b>It matches what the site must do against what the budget actually pays, and against prices from past studies.</li><li><b>Estimate</b>Each gap gets a dollar estimate and the sentence in the document that caused it.</li><li><b>Negotiate</b>It drafts a memo to the sponsor. A person checks it before anything is sent.</li></ol></section><section><h2>Also inside</h2><ol class="steps"><li><b>Amendments</b>Later changes from the sponsor are tracked against the original.</li><li><b>Price history</b>The research site keeps its own standard prices to compare new offers with.</li><li><b>Team sign-in</b>Only invited people at the research site can see its studies.</li></ol></section><section><h2>How it evolved</h2><ol class="steps"><li><b>First version</b>A Python (FastAPI) back end with a React front end. OCR (reading text from scanned pages) and the Claude API turn a long contract into structured data, checked before use.</li><li><b>Current version</b>React and TypeScript with a Supabase database and sign-in, using Google Gemini to read the documents, with PDF and Excel inputs.</li></ol></section>
+<nav class="foot" aria-label="More"><a class="cta plain" href="../#projects">← All projects</a><a class="cta" href="../#contact">Contact me</a></nav>
+</div></main>
+<script>const d=document.getElementById('demo'),show=n=>d.querySelectorAll('[data-step]').forEach(s=>s.hidden=s.dataset.step!==String(n));
+let t;document.getElementById('run').onclick=()=>{show(2);const li=[...d.querySelectorAll('.pipe li')];li.forEach(x=>x.classList.remove('on'));let i=0;t=setInterval(()=>{if(i<li.length)li[i++].classList.add('on');else{clearInterval(t);show(3)}},550)};
+document.getElementById('again').onclick=()=>show(1);
+d.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));d.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab)});</script>
+</body>
+</html>

@@ -29,7 +29,7 @@ a{color:inherit}
 .card{flex:0 0 100%;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;scrollbar-width:none}
 .card::-webkit-scrollbar{display:none}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 22px 10px;flex:none}
-.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .bars a{padding:4px 0}.bars i{display:block;height:4px;border-radius:4px;background:currentColor;opacity:.28}.bars .on i{opacity:1}
 .who{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .name{font-weight:800;font-size:14px;letter-spacing:.04em;text-decoration:none;padding:8px 0}
@@ -37,7 +37,6 @@ a{color:inherit}
 .in{padding:8px 22px 24px;flex:1 0 auto;width:100%;max-width:620px;margin:0 auto}
 .kick{font:600 11px/1.5 M,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
 h1,h2{font-family:B,I,sans-serif;font-weight:800;font-size:clamp(29px,8.6vw,38px);line-height:1.05;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
-h2.big{font-size:46px}
 .art{display:flex;justify-content:center;align-items:center;height:clamp(180px,31dvh,320px);margin:10px 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .art svg{display:block;overflow:visible}
 .lead{font-size:15px;line-height:1.55;margin-top:12px}
@@ -57,10 +56,15 @@ h3{font:600 11px M,ui-monospace,monospace;letter-spacing:.1em;text-transform:upp
 a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 10px}
 .tx{grid-column:1/-1;font-size:13.5px;line-height:1.45}
 .tc{grid-column:1/-1;font:400 11px/1.4 M,ui-monospace,monospace;opacity:.85}
-.links{margin-top:22px;display:grid;gap:12px}
-.links a{display:block;text-decoration:none;border:2px solid currentColor;border-radius:16px;padding:15px 18px;background:#fff}
-.links b{display:block;font:800 21px B,I,sans-serif}.links span{display:block;font-size:14px;margin-top:3px;overflow-wrap:anywhere}
-.note{font-size:12px;line-height:1.45;margin-top:22px;opacity:.75}
+/* Contact: its own screen, only the person and how to reach them */
+.contact{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:#F4F1EA;color:#14151A;padding:calc(14px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;border:2px solid currentColor;border-radius:99px;padding:0 16px}
+.me{max-width:420px;margin:0 auto;text-align:center;padding-top:clamp(14px,4dvh,48px)}
+.me img{display:block;margin:0 auto 20px;width:clamp(148px,27dvh,220px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #14151A}
+.me h2{font-size:clamp(34px,10vw,44px);outline:none}
+.links{margin-top:22px;display:grid;gap:12px;text-align:left}
+.links a{display:block;text-decoration:none;border:2px solid currentColor;border-radius:16px;padding:13px 18px;background:#fff}
+.links b{display:block;font:800 20px B,I,sans-serif}.links span{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 .foot{position:sticky;bottom:0;z-index:5;background:var(--bg);display:flex;gap:10px;padding:10px 22px calc(12px + env(safe-area-inset-bottom));flex:none}
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:2px solid var(--ink);font:700 15px I,system-ui,sans-serif;text-decoration:none;cursor:pointer;padding:0 16px;background:transparent;color:var(--ink)}
 .det{flex:0 0 34%}.next{flex:1;background:var(--ink);color:var(--bg)}
@@ -73,17 +77,17 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
   .bar strong{font-size:18px;letter-spacing:.02em}.bar span{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
   .deck{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:auto;overflow:visible;max-width:1680px;margin:0 auto}
   .card{grid-column:span 3;height:auto;overflow:visible;scroll-margin-top:72px}
-  #apps,#community,#contact{grid-column:span 4}
+  #apps,#community{grid-column:span 6}
   .top,.next{display:none}
   .in{padding:26px 22px 18px}
-  h1,h2,h2.big{font-size:clamp(25px,2.1vw,32px);min-height:3.2em;text-wrap:pretty}
-  #apps h2,#community h2,#contact h2{min-height:0}
+  .card h1,.card h2{font-size:clamp(25px,2.1vw,32px);min-height:3.2em;text-wrap:pretty}
+  .card#apps h2,.card#community h2{min-height:0}
   .art{height:250px}
   .lead{font-size:14px}
   .foot{position:static;padding:0 22px 22px}
   .det{flex:1}.det:hover,a.row:hover .go,.links a:hover{filter:brightness(1.15)}
 }
-@media (min-width:1000px) and (max-width:1279px){.card{grid-column:span 6}#apps,#community,#contact{grid-column:span 4}}
+@media (min-width:1000px) and (max-width:1279px){.card{grid-column:span 6}}
 @media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
 </style>
 </head>
@@ -96,8 +100,9 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
 <section class="card" id="agents" style="--bg:#8BE3BC;--ink:#14151A" aria-label="AI agents"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Personal AI project • 2026</p><h2>Multi-Agent Personal Assistant</h2><div class="art" data-art="net" aria-hidden="true"></div><p class="lead">A team of AI agents I set up in OpenBot for my own everyday work, with a person approving anything that gets sent or bought.</p><ul class="stats"><li><b>Multi-agent</b><span>Specialized task routing</span></li><li><b>Approval first</b><span>Nothing sent unreviewed</span></li><li><b>20 tasks</b><span>Local vs. cloud model test</span></li><li><b>EN + ES</b><span>Bilingual workflows</span></li></ul><ul class="proj"><li><a class="row" href="https://github.com/joseatw12/multi-agent-personal-assistant" target="_blank" rel="noopener"><span class="nm">The assistant</span><span class="go">GitHub ↗</span><span class="tx">How the team works and what it handles.</span><span class="tc">OpenBot</span></a></li><li><a class="row" href="https://github.com/joseatw12/local-vs-cloud-ai-benchmark" target="_blank" rel="noopener"><span class="nm">Local vs. cloud AI benchmark</span><span class="go">GitHub ↗</span><span class="tx">Can a model on my own computer replace a paid subscription?</span><span class="tc">Automatic grading, synthetic data</span></a></li></ul><div class="more" id="more-agents" hidden><h3>What it does</h3><ul class="bul"><li>Helps with calendar, email triage, price checks and research.</li><li>Benchmark result for my setup: a small cloud model was the more affordable choice, and local models still earn a spot for private documents.</li><li>Supports creative projects such as motion graphics for live church visuals.</li></ul><ul class="tags"><li>Multi-Agent Orchestration</li><li>Human-in-the-Loop</li><li>Model Evaluation</li><li>Workflow Automation</li></ul></div></div><div class="foot"><button class="btn det" aria-expanded="false" aria-controls="more-agents">Details</button><a class="btn next" href="#apps">Next: Apps →</a></div></section>
 <section class="card" id="apps" style="--bg:#FF9B85;--ink:#14151A" aria-label="Apps"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#community" class="" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Projects</p><h2>Apps I’ve built</h2><p class="lead">Tools I built to solve real problems, many of them with AI coding agents.</p><ul class="proj"><li><div class="row"><span class="nm">CTA Analyzer</span><span class="go">Private code</span><span class="tx">Pulls structured terms out of clinical trial contracts.</span><span class="tc">Python, FastAPI, Claude API, OCR, React</span></div></li><li><a class="row" href="https://roomforge-spatial-styler.lovable.app" target="_blank" rel="noopener"><span class="nm">RoomForge</span><span class="go">Open ↗</span><span class="tx">Design a room in 3D in the browser and export the floor plan.</span><span class="tc">JavaScript, Three.js</span></a></li><li><div class="row"><span class="nm">Money Glance</span><span class="go">Private</span><span class="tx">A private money dashboard for my phone, with Face ID or Touch ID sign-in.</span><span class="tc">Cloudflare Workers, D1, passkeys</span></div></li><li><div class="row"><span class="nm">Home dashboard</span><span class="go">At home</span><span class="tx">One screen for the TVs, speaker and lights at home.</span><span class="tc">Home Assistant</span></div></li><li><a class="row" href="https://github.com/joseatw12/prostate-cancer-predictor" target="_blank" rel="noopener"><span class="nm">Prostate Cancer Predictor</span><span class="go">GitHub ↗</span><span class="tx">A machine learning demo app.</span><span class="tc">Python, Streamlit</span></a></li></ul></div><div class="foot"><a class="btn next" href="#community">Next: Games &amp; church →</a></div></section>
 <section class="card" id="community" style="--bg:#FFE066;--ink:#14151A" aria-label="Games &amp; church"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#community" class="on" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Projects • Community</p><h2>Games &amp; church tech</h2><p class="lead">Things I make for fun and for the people around me.</p><ul class="proj"><li><a class="row" href="https://trailblaze-daily-grid.lovable.app" target="_blank" rel="noopener"><span class="nm">Trailblaze</span><span class="go">Play ↗</span><span class="tx">A daily path puzzle with a leaderboard.</span><span class="tc">TypeScript, React</span></a></li><li><a class="row" href="https://neon-buzzer-beater.pages.dev" target="_blank" rel="noopener"><span class="nm">Neon Night Court</span><span class="go">Play ↗</span><span class="tx">An original arcade basketball game.</span><span class="tc">TypeScript, React, Cloudflare D1</span></a></li><li><a class="row" href="https://joseatw12.github.io/estudio-biblico/" target="_blank" rel="noopener"><span class="nm">Grupo Semanal</span><span class="go">Open ↗</span><span class="tx">A one-button presenter for a Tuesday Bible study, in Spanish.</span><span class="tc">HTML, JavaScript</span></a></li><li><div class="row"><span class="nm">Youth Huddle visuals</span><span class="go">Live events</span><span class="tx">LED wall and screens for students ages 11 to 17. I also play electric guitar at church.</span><span class="tc">Resolume, ProPresenter</span></div></li></ul></div><div class="foot"><a class="btn next" href="#contact">Next: Contact →</a></div></section>
-<section class="card" id="contact" style="--bg:#F4F1EA;--ink:#14151A" aria-label="Contact"><header class="top"><nav class="bars" aria-label="Chapters"><a href="#overview" class="on" aria-label="Overview"><i></i></a><a href="#ruggear" class="on" aria-label="RugGear"><i></i></a><a href="#frost" class="on" aria-label="Frost &amp; school"><i></i></a><a href="#agents" class="on" aria-label="AI agents"><i></i></a><a href="#apps" class="on" aria-label="Apps"><i></i></a><a href="#community" class="on" aria-label="Games &amp; church"><i></i></a><a href="#contact" class="on" aria-label="Contact"><i></i></a></nav><div class="who"><a class="name" href="#overview">JOSE QUINTERO</a><a class="pill" href="#contact">Contact</a></div></header><div class="in"><p class="kick">Say hello</p><h2 class="big">Contact</h2><p class="lead">Based in Miami, working in English and Spanish.</p><ul class="links"><li><a href="mailto:joseatw12@gmail.com"><b>Email</b><span>joseatw12@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/joseq-tech/" target=_blank rel=noopener><b>LinkedIn</b><span>linkedin.com/in/joseq-tech</span></a></li><li><a href="https://github.com/joseatw12" target=_blank rel=noopener><b>GitHub</b><span>github.com/joseatw12</span></a></li></ul><p class="note">No confidential client or internal company records are included.</p></div><div class="foot"><a class="btn next" href="#overview">Back to the start ↺</a></div></section>
 </main>
+<section class="contact" id="contact" aria-labelledby="contact-name" hidden><a class="back" href="#overview">← Back to portfolio</a><div class="me"><img src="images/jose.jpg" width="480" height="480" alt="Portrait of Jose Quintero"><p class="kick">Contact</p><h2 id="contact-name" tabindex="-1">Jose Quintero</h2><p class="lead">Technical Support Specialist and Computer Science graduate.<br>Miami, FL • English and Spanish</p><ul class="links"><li><a href="mailto:joseatw12@gmail.com"><b>Email</b><span>joseatw12@gmail.com</span></a></li><li><a href="https://www.linkedin.com/in/joseq-tech/" target=_blank rel=noopener><b>LinkedIn</b><span>linkedin.com/in/joseq-tech</span></a></li><li><a href="https://github.com/joseatw12" target=_blank rel=noopener><b>GitHub</b><span>github.com/joseatw12</span></a></li></ul></div></section>
+
 <script src="art.js"></script>
 <script>
 (() => {
@@ -108,6 +113,22 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
   const theme = document.querySelector('meta[name=theme-color]');
   const index = () => Math.round(deck.scrollLeft / deck.clientWidth);
 
+  // Contact is its own screen with its own address (#contact), so Back works
+  const contact = document.getElementById('contact'), bar = document.querySelector('.bar'), title = document.title;
+  let fromSite = false;
+  function screen() {
+    const open = location.hash === '#contact';
+    if (open === !contact.hidden) return;
+    contact.hidden = !open;
+    deck.inert = bar.inert = open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    document.title = open ? 'Contact | Jose Quintero' : title;
+    theme.content = open ? '#F4F1EA' : (cards[wide.matches ? 0 : index()] || cards[0]).style.getPropertyValue('--bg');
+    if (open) { contact.scrollTop = 0; contact.querySelector('h2').focus({ preventScroll: true }); }
+    else fromSite = false;
+  }
+  addEventListener('hashchange', screen);
+
   function go(id) {
     const card = document.getElementById(id);
     if (!card || !cards.includes(card)) return;
@@ -117,7 +138,15 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) { e.preventDefault(); go(a.getAttribute('href').slice(1)); return; }
+    if (a) {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      if (id === 'contact') { if (location.hash !== '#contact') { fromSite = true; location.hash = 'contact'; } }
+      else if (a.classList.contains('back')) {
+        if (fromSite) history.back(); else { history.replaceState(null, '', location.pathname); screen(); }
+      } else go(id);
+      return;
+    }
     const b = e.target.closest('.det');
     if (b) {
       const box = document.getElementById(b.getAttribute('aria-controls'));
@@ -131,6 +160,7 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
     }
   });
   addEventListener('keydown', e => {
+    if (!contact.hidden) { if (e.key === 'Escape') contact.querySelector('.back').click(); return; }
     if (wide.matches || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
     const next = cards[index() + (e.key === 'ArrowRight' ? 1 : -1)];
     if (next) { e.preventDefault(); go(next.id); }
@@ -138,7 +168,8 @@ a.row .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:5px 1
   deck.addEventListener('scroll', () => {
     if (!wide.matches && cards[index()]) theme.content = cards[index()].style.getPropertyValue('--bg');
   }, { passive: true });
-  if (location.hash) addEventListener('load', () => go(location.hash.slice(1)));
+  if (location.hash === '#contact') screen();
+  else if (location.hash) addEventListener('load', () => go(location.hash.slice(1)));
 
   // 3D art: gentle sway, a full turn when tapped
   const gemCols = ['#A98BFF', '#FFFFFF', '#6D4AD1', '#D9CCFF'], netCols = ['#3FCB93', '#FFFFFF', '#14151A', '#C6F3DC'];

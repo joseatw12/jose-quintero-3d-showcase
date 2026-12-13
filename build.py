@@ -101,11 +101,13 @@ for i, c in enumerate(CARDS):
               f'<div class="in"><p class="kick">{e(c["kicker"])}</p><{H}>{e(c["title"])}</{H}>{art}<p class="lead">{e(c["lead"])}</p>{c["body"]}{extra}</div>'
               f'<div class="foot">{btn}<a class="btn next" href="#{IDS[i+1]}">Next: {e(NAV[i+1])} →</a></div></section>\n')
 links = ''.join(f'<li><a href="{u}"{"" if u.startswith("mailto") else " target=_blank rel=noopener"}><b>{a}</b><span>{e(b)}</span></a></li>' for a, b, u in contact_links)
-cards += (f'<section class="card" id="contact" style="--bg:#F4F1EA;--ink:#14151A" aria-label="Contact">{top(len(CARDS))}'
-          f'<div class="in"><p class="kick">Say hello</p><h2 class="big">Contact</h2><p class="lead">Based in Miami, working in English and Spanish.</p>'
-          f'<ul class="links">{links}</ul><p class="note">No confidential client or internal company records are included.</p></div>'
-          f'<div class="foot"><a class="btn next" href="#overview">Back to the start ↺</a></div></section>\n')
+contact = ('<section class="contact" id="contact" aria-labelledby="contact-name" hidden>'
+           '<a class="back" href="#overview">← Back to portfolio</a>'
+           '<div class="me"><img src="images/jose.jpg" width="480" height="480" alt="Portrait of Jose Quintero">'
+           '<p class="kick">Contact</p><h2 id="contact-name" tabindex="-1">Jose Quintero</h2>'
+           '<p class="lead">Technical Support Specialist and Computer Science graduate.<br>Miami, FL • English and Spanish</p>'
+           f'<ul class="links">{links}</ul></div></section>\n')
 
-page = open('template.html').read().replace('<!--CARDS-->', cards)
+page = open('template.html').read().replace('<!--CARDS-->', cards).replace('<!--CONTACT-->', contact)
 open('index.html', 'w').write(page)
 print(len(page), 'bytes')
